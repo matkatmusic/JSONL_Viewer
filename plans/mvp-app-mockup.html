@@ -4,158 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reconstruction MVP — App Mockup</title>
-<style>
-  .viz-root {
-    color-scheme: light;
-    --page: #f9f9f7; --surface: #fcfcfb;
-    --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --baseline: #c3c2b7; --border: rgba(11,11,11,.10);
-    --c-commit: #2a78d6; --c-snap: #1baf7a; --c-user: #eb6834;
-    --c-echo: #eda100; --c-script: #4a3aa7; --c-anchor: #e87ba4; --c-disk: #0b0b0b;
-    --seg-a: rgba(27,175,122,.12); --seg-b: rgba(42,120,214,.10);
-    --sel-edge: #1baf7a; --box: #d98a2b;
-    --add: #0ca30c; --del: #d03b3b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) .viz-root {
-      color-scheme: dark;
-      --page: #0d0d0d; --surface: #1a1a19;
-      --ink: #ffffff; --ink2: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --baseline: #383835; --border: rgba(255,255,255,.10);
-      --c-commit: #3987e5; --c-snap: #199e70; --c-user: #d95926;
-      --c-echo: #c98500; --c-script: #9085e9; --c-anchor: #d55181; --c-disk: #ffffff;
-      --seg-a: rgba(25,158,112,.15); --seg-b: rgba(57,135,229,.13);
-      --sel-edge: #199e70; --box: #b57427;
-    }
-  }
-  :root[data-theme="dark"] .viz-root {
-    color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19;
-    --ink: #ffffff; --ink2: #c3c2b7; --muted: #898781;
-    --grid: #2c2c2a; --baseline: #383835; --border: rgba(255,255,255,.10);
-    --c-commit: #3987e5; --c-snap: #199e70; --c-user: #d95926;
-    --c-echo: #c98500; --c-script: #9085e9; --c-anchor: #d55181; --c-disk: #ffffff;
-    --seg-a: rgba(25,158,112,.15); --seg-b: rgba(57,135,229,.13);
-    --sel-edge: #199e70; --box: #b57427;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
-  body { background: var(--page); }
-  .viz-root { font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--ink); background: var(--page); height: 100vh; display: flex; flex-direction: column; }
-
-  header { display: flex; align-items: center; gap: 12px; padding: 8px 16px;
-    border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
-  header h1 { font-size: 14px; }
-  header .crumb { font-size: 11.5px; color: var(--muted); }
-  button { font: 600 12px system-ui; padding: 4px 10px; border-radius: 6px;
-    border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; }
-  button:hover { border-color: var(--ink2); }
-  button.armed { border-color: var(--sel-edge); color: var(--sel-edge); }
-
-  .layerbar { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-  .layerbar .lbl { font-size: 11.5px; color: var(--muted); margin-right: 4px; }
-  .layerbar button { padding: 3px 8px; font-variant-numeric: tabular-nums; }
-  .layerbar button.current { background: var(--sel-edge); border-color: var(--sel-edge); color: #fff; }
-  .layerbar button.uncomputed { border-style: dashed; color: var(--muted); }
-
-  #progressWrap { display: none; width: 100%; padding: 4px 0 0; }
-  #progressWrap .plabel { font-size: 11px; color: var(--ink2); margin-bottom: 3px; }
-  #progressBar { height: 4px; border-radius: 2px; background: var(--grid); overflow: hidden; }
-  #progressBar > div { height: 100%; width: 0%; background: var(--sel-edge); transition: width .12s; }
-
-  .app { flex: 1; display: flex; min-height: 0; }
-
-  .drawer { width: 200px; flex: none; border-right: 1px solid var(--border);
-    background: var(--surface); overflow-y: auto; transition: width .15s; }
-  .drawer.collapsed { width: 0; border-right: none; overflow: hidden; }
-  .drawer h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
-    color: var(--muted); padding: 12px 14px 4px; }
-  .drawer .item { padding: 5px 14px; font-size: 12.5px; cursor: pointer; color: var(--ink2); }
-  .drawer .item:hover { background: var(--seg-a); color: var(--ink); }
-  .drawer .item.file { font-weight: 600; color: var(--ink); }
-
-  .timelines { flex: 1; min-width: 0; overflow: auto; position: relative; padding: 18px 12px 40px 0; }
-  .canvas { position: relative; min-width: max-content; padding-left: 56px; }
-
-  .ruler { position: absolute; left: 0; top: 0; bottom: 0; width: 56px; z-index: 8; }
-  .ruler.armed { cursor: crosshair; }
-  .ruler .rail { position: absolute; left: 40px; top: 0; bottom: 0; border-left: 2px dotted var(--baseline); }
-  .ruler .tick { position: absolute; left: 0; width: 38px; text-align: right;
-    font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; transform: translateY(-50%); }
-  .mark { position: absolute; left: 30px; width: 0; height: 0; cursor: pointer;
-    border-top: 8px solid transparent; border-bottom: 8px solid transparent;
-    border-left: 13px solid var(--sel-edge); transform: translateY(-8px); z-index: 9; }
-
-  .seg { position: absolute; left: 44px; right: 0; cursor: pointer; z-index: 4; }
-  .seg:hover { outline: 1.5px dashed var(--sel-edge); }
-  .seg.selectedseg { outline: 2.5px solid var(--sel-edge); }
-  .seg .stag { position: absolute; top: 2px; left: 6px; font-size: 10.5px; font-weight: 700; color: var(--ink2); }
-  .cutline { position: absolute; left: 44px; right: 0; border-top: 2px solid var(--sel-edge); z-index: 5; pointer-events: none; }
-
-  .filebox { position: absolute; border: 2px solid var(--box); border-radius: 14px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent); padding: 30px 10px 14px; }
-  .filebox .fname { position: absolute; top: -22px; left: 12px; font: 600 14px ui-monospace, Menlo, monospace;
-    color: var(--c-snap); }
-  .lanes { display: flex; position: relative; height: 100%; }
-  .lane { width: 64px; flex: none; position: relative; }
-  .lane .lrail { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--baseline); }
-  .lane .sname { position: absolute; top: -6px; left: 50%; transform: rotate(90deg) translateX(6px);
-    transform-origin: left top; font-size: 10px; color: var(--muted); white-space: nowrap; }
-  .corr { position: absolute; border-top: 3px dotted var(--muted); opacity: .55; pointer-events: none; }
-  /* dashed connector: trunk rail -> ignored-branch column (elbow), and down the branch */
-  .blink { position: absolute; border-top: 2px dashed var(--muted); border-right: 2px dashed var(--muted);
-    border-top-right-radius: 12px; opacity: .55; pointer-events: none; }
-  .bline { position: absolute; border-left: 2px dashed var(--muted); opacity: .55; pointer-events: none; }
-
-  .node { position: absolute; left: 50%; transform: translate(-50%, -50%); z-index: 6;
-    width: 15px; height: 15px; border-radius: 50%; cursor: pointer;
-    box-shadow: 0 0 0 2.5px var(--surface); }
-  .node:hover { outline: 2px solid var(--ink); }
-  .node.active { outline: 2.5px solid var(--ink); }
-  .node.dim { opacity: .38; }
-  .n-commit { border-radius: 4px; background: var(--c-commit); }
-  .n-snap   { background: var(--c-snap); }
-  .n-user   { background: var(--c-user); }
-  .n-echo   { background: var(--c-echo); transform: translate(-50%,-50%) rotate(45deg); border-radius: 3px; }
-  .n-script { background: transparent; border: 3.5px solid var(--c-script); }
-  .n-anchor { background: var(--c-anchor); }
-  .n-disk   { background: transparent; border: 3px double var(--c-disk); }
-
-  /* right half: details top / diff bottom */
-  .right { width: 44%; min-width: 340px; flex: none; border-left: 1px solid var(--border);
-    background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
-  .details { flex: 1; overflow-y: auto; padding: 14px 18px; min-height: 0; }
-  .details h2 { font-size: 14px; margin-bottom: 10px; }
-  .details dl { display: grid; grid-template-columns: 96px 1fr; gap: 5px 10px; font-size: 12.5px; }
-  .details dt { color: var(--muted); }
-  .details dd { word-break: break-all; }
-  .details .body { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--grid);
-    border-radius: 8px; font: 11.5px/1.55 ui-monospace, Menlo, monospace; color: var(--ink2);
-    white-space: pre; overflow-x: auto; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; font-size: 11px; color: var(--ink2); }
-  .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-
-  .diffview { flex: 1.1; border-top: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
-  .diffview.hidden { display: none; }
-  .diffview .dhead { padding: 8px 14px; font-size: 12px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .diffview .dhead b { font-size: 12.5px; }
-  .diffview .dnote { font-size: 10.5px; color: var(--muted); }
-  .dbody { flex: 1; display: flex; min-height: 0; }
-  .dtree { width: 150px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 8px 0; }
-  .dtree .f { padding: 4px 12px; font: 12px ui-monospace, Menlo, monospace; cursor: pointer;
-    display: flex; justify-content: space-between; gap: 6px; color: var(--ink2); }
-  .dtree .f.on { background: var(--seg-a); color: var(--ink); }
-  .dtree .counts { font-size: 10.5px; }
-  .dtree .counts .a { color: var(--add); } .dtree .counts .d { color: var(--del); }
-  .dpane { flex: 1; overflow: auto; font: 11.5px/1.6 ui-monospace, Menlo, monospace; padding: 8px 0; }
-  .dpane .hunk { color: var(--muted); padding: 2px 14px; }
-  .dpane .ln { white-space: pre; padding: 0 14px; }
-  .dpane .add { background: color-mix(in srgb, var(--add) 14%, transparent); color: var(--ink); }
-  .dpane .del { background: color-mix(in srgb, var(--del) 14%, transparent); color: var(--ink); }
-</style>
+<link rel="stylesheet" href="mvp-app-mockup.css">
+<link rel="stylesheet" href="mvp-app-mockup-panels.css">
 </head>
 <body>
 <div class="viz-root">
@@ -169,12 +19,12 @@
   </header>
   <div class="app">
     <nav class="drawer" id="drawer">
-      <h3>JSONL sessions</h3>
+      <h2>JSONL sessions</h2>
       <div class="item">a35.jsonl</div>
       <div class="item">b575.jsonl</div>
       <div class="item">ww455.jsonl</div>
       <div class="item">a234.jsonl</div>
-      <h3>File nav</h3>
+      <h2>File nav</h2>
       <div class="item file" data-file="c.py">c.py</div>
       <div class="item file" data-file="a.py">a.py</div>
       <div class="item file" data-file="b.py">b.py</div>
@@ -184,19 +34,19 @@
       <div class="details">
         <div id="detail"></div>
         <div class="legend">
-          <span><i style="background:var(--c-anchor)"></i> anchor</span>
-          <span><i style="background:var(--c-commit);border-radius:3px"></i> commit</span>
-          <span><i style="background:var(--c-snap)"></i> snapshot</span>
-          <span><i style="background:var(--c-user)"></i> presumed user edit</span>
-          <span><i style="border:3px solid var(--c-script);background:transparent"></i> script run</span>
-          <span><i style="background:var(--c-echo);border-radius:2px"></i> full-content echo</span>
-          <span><i style="border:2px double var(--c-disk);background:transparent"></i> on-disk</span>
+          <span class="swatch sw-anchor">anchor</span>
+          <span class="swatch sw-commit">commit</span>
+          <span class="swatch sw-snap">snapshot</span>
+          <span class="swatch sw-user">presumed user edit</span>
+          <span class="swatch sw-script">script run</span>
+          <span class="swatch sw-echo">full-content echo</span>
+          <span class="swatch sw-disk">on-disk</span>
           <span>dimmed = ignored (rewound branch)</span>
         </div>
       </div>
-      <!-- shown only while a segment is selected; REUSES the existing webapp
-           Changes view (Fork-style file tree + diff) — this block is a mock
-           of that view, not a new component. -->
+      <!--
+        Shown while a segment is selected; a mock of the existing webapp Changes view.
+      -->
       <div class="diffview hidden" id="diffview"></div>
     </aside>
   </div>
