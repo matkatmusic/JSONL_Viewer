@@ -157,3 +157,4 @@ __pycache__/
 .DS_Store
 **/plans/checkpoint.json
 .claude_hooks/
+.claude/papercuts.md
