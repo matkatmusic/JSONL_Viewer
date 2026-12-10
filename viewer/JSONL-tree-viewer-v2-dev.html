@@ -18,7 +18,9 @@ body {
 .top-area { padding: 20px 20px 0 20px; flex-shrink: 0; }
 h1 { color: #7ecfff; font-size: 16px; margin-bottom: 0; }
 
-/* Toolbar */
+/*
+  Toolbar
+*/
 .toolbar {
   display: flex; align-items: center; gap: 12px;
   margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #333;
@@ -31,7 +33,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 0; }
 .toolbar-btn:hover { background: #3a3a5e; border-color: #7ecfff; }
 .file-info { color: #888; font-size: 12px; }
 
-/* Path bar */
+/*
+  Path bar
+*/
 .path-bar {
   display: none; align-items: center; gap: 8px;
   margin-bottom: 8px;
@@ -43,7 +47,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 0; }
 }
 #path-input:focus { border-color: #7ecfff; outline: none; }
 
-/* Line list */
+/*
+  Line list
+*/
 .line-list { flex: 1; overflow: auto; padding: 0 20px 20px 20px; }
 .line-row {
   padding: 2px 4px;
@@ -65,8 +71,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 0; }
 .line-row.expanded.stype-assistant-text .line-text,
 .line-row.expanded .line-text { font-weight: normal; }
 
-/* Subtype colors — user (green ~120°) and agent (orange ~30°) pop;
-   everything else spreads across the opposite side of the wheel (180°–360°) */
+/*
+  Subtype colors — user (green ~120°) and agent (orange ~30°) pop; everything else spreads across the opposite side of the wheel (180°–360°)
+*/
 .line-row.stype-user-prompt .line-text { color: #00ff41; font-weight: bold; }
 .line-row.stype-assistant-text .line-text { color: #ff6d00; font-weight: bold; }
 .line-row.stype-assistant-thinking .line-text { color: #90a4ae; }
@@ -85,13 +92,17 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 0; }
 .line-row.stype-attach-task .line-text { color: #ec407a; }
 .line-row.stype-attach-other .line-text { color: #8c9eff; }
 
-/* Checkbox selection */
+/*
+  Checkbox selection
+*/
 .sel-chk { appearance: none; width: 14px; height: 14px; border: 1px solid #555; border-radius: 2px; background: transparent; cursor: pointer; vertical-align: middle; margin-right: 4px; position: relative; flex-shrink: 0; }
 .sel-chk:checked { background: #7ecfff; border-color: #7ecfff; }
 .sel-chk:checked::after { content: '✓'; position: absolute; top: -2px; left: 1px; font-size: 12px; color: #1a1a2e; font-weight: bold; }
 .line-row.selected { background: #2a2a4e; outline: 1px solid #444; }
 
-/* Inspector panel */
+/*
+  Inspector panel
+*/
 .inspect-panel { background: #16213e; border-top: 2px solid #444; display: none; height: 38vh; flex-shrink: 0; overflow: hidden; }
 .inspect-panel.show { display: flex; flex-direction: column; }
 .inspect-resize { height: 6px; cursor: ns-resize; background: transparent; flex-shrink: 0; }
@@ -106,7 +117,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 0; }
 .inspect-close:hover { color: #fff; }
 #inspect-content { padding: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-all; overflow: auto; flex: 1; }
 
-/* Right-dock: body becomes 2-column grid, inspect-panel spans full height */
+/*
+  Right-dock: body becomes 2-column grid, inspect-panel spans full height
+*/
 body.dock-right {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -122,7 +135,9 @@ body.dock-right .inspect-resize {
 }
 body.dock-right #inspect-content { padding-left: 18px; }
 
-/* Dock toggle buttons */
+/*
+  Dock toggle buttons
+*/
 .dock-toggles { display: inline-flex; gap: 4px; margin-left: auto; }
 .dock-btn {
   width: 22px; height: 18px; background: #2a2a4e; border: 1px solid #444;
@@ -136,21 +151,27 @@ body.dock-right #inspect-content { padding-left: 18px; }
 .dock-btn-bottom .dock-btn-inner { bottom: 2px; left: 3px; right: 3px; height: 5px; }
 .dock-btn-right .dock-btn-inner { top: 2px; right: 2px; bottom: 2px; width: 6px; }
 
-/* Resize tooltip */
+/*
+  Resize tooltip
+*/
 .resize-tooltip {
   position: fixed; background: #333; color: #7ecfff; padding: 3px 8px;
   border-radius: 4px; font-size: 12px; pointer-events: none; z-index: 9999;
   display: none; white-space: nowrap;
 }
 
-/* Syntax highlighting */
+/*
+  Syntax highlighting
+*/
 .json-key { color: #82aaff; font-weight: bold; }
 .json-string { color: #c3e88d; }
 .json-number { color: #f78c6c; }
 .json-boolean { color: #ffcb6b; }
 .json-null { color: #f07178; }
 
-/* Diff styles */
+/*
+  Diff styles
+*/
 .diff-view { font-size: 12px; line-height: 1.5; }
 .diff-hunk { border-bottom: 1px solid #21262d; }
 .diff-line { padding: 0 12px; white-space: pre-wrap; word-break: break-all; }
@@ -173,18 +194,24 @@ body.dock-right #inspect-content { padding-left: 18px; }
 .diff-pane-header:first-child { border-right: 1px solid #21262d; }
 .diff-pane-label { color: #7ecfff; font-size: 12px; }
 
-/* Type gating — dim non-matching rows when first diff line is selected */
+/*
+  Type gating — dim non-matching rows when first diff line is selected
+*/
 .line-row.cmp-disabled { opacity: 0.2; }
 .line-row.cmp-disabled .sel-chk { cursor: default; }
 
-/* Clickable links in inspector */
+/*
+  Clickable links in inspector
+*/
 .jump-link { color: #ffb74d; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
 .jump-link:hover { color: #fff; background: rgba(255,183,77,0.2); border-radius: 2px; }
 
 
 .nav-sep { color: #333; margin: 0 2px; }
 
-/* Filter bar */
+/*
+  Filter bar
+*/
 .filter-bar { display: none; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #333; }
 .filter-bar.visible { display: flex; }
 .filter-chip { background: #2a2a4e; color: #7ecfff; border: 1px solid #444; border-radius: 12px; padding: 2px 10px; font-family: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
@@ -196,7 +223,9 @@ body.dock-right #inspect-content { padding-left: 18px; }
 .filter-search:focus { border-color: #7ecfff; outline: none; }
 .filter-pos { color: #666; font-size: 11px; margin-left: 4px; }
 
-/* Conversational view */
+/*
+  Conversational view
+*/
 .conv-row { padding: 2px 4px; cursor: pointer; border-radius: 3px; white-space: nowrap; overflow: hidden; display: flex; align-items: baseline; }
 .conv-row:hover { background: #2a2a4e; }
 .conv-row.selected { background: #2a2a4e; outline: 1px solid #444; }
@@ -221,7 +250,9 @@ body.dock-right #inspect-content { padding-left: 18px; }
 .stype-color-file-history { color: #7986cb; }
 .stype-color-queue-op { color: #26c6da; }
 
-/* File edit badges */
+/*
+  File edit badges
+*/
 .edit-badge { font-size: 11px; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
 .edit-badge-kept { background: rgba(63,185,80,0.2); color: #7ee787; border: 1px solid rgba(63,185,80,0.3); }
 .edit-badge-ignored { background: rgba(248,81,73,0.2); color: #ffa198; border: 1px solid rgba(248,81,73,0.3); }
@@ -229,7 +260,9 @@ body.dock-right #inspect-content { padding-left: 18px; }
 .conv-children { padding-left: 24px; border-left: 1px solid #333; margin-left: 12px; }
 .toolbar-btn.active { background: #3a3a5e; border-color: #7ecfff; color: #fff; font-weight: bold; }
 
-/* Branch UI */
+/*
+  Branch UI
+*/
 .branch-point { margin: 8px 0 4px 0; padding: 4px 8px; color: #ff9800; font-size: 12px; border-top: 1px solid #333; }
 .branch-header { display: flex; align-items: center; gap: 6px; padding: 2px 4px; cursor: pointer; border-radius: 3px; color: #aaa; }
 .branch-header:hover { background: #2a2a4e; }
@@ -241,7 +274,9 @@ body.dock-right #inspect-content { padding-left: 18px; }
 .branch-children { padding-left: 16px; border-left: 2px solid #333; margin-left: 8px; }
 .branch-children.inactive { opacity: 0.75; }
 
-/* Empty / error states */
+/*
+  Empty / error states
+*/
 .empty-state { color: #666; margin-top: 40px; text-align: center; font-size: 14px; }
 .error-state { color: #f44336; margin-top: 40px; text-align: center; font-size: 14px; }
 </style>
@@ -408,9 +443,7 @@ function subtype(obj) {
   return 'preamble';
 }
 
-// ─── Rewind / branch detection ───────────────────────────────────────────────
-// Ported from detect-rewinds.js. Finds backward parentUuid jumps and classifies
-// each rewind as code-restoration or conversation-only.
+// ─── Rewind / branch detection ─────────────────────────────────────────────── Ported from detect-rewinds.js. Finds backward parentUuid jumps and classifies each rewind as code-restoration or conversation-only.
 
 function detectRewinds() {
   // Build snapshot index
@@ -581,9 +614,7 @@ function detectRewinds() {
   return rewinds;
 }
 
-// Classify each file write as 'kept' or 'ignored'.
-// A write is 'ignored' if a later code-restoration rewind targets a point before it,
-// meaning the rewind reverted the file past this edit. Otherwise 'kept'.
+// Classify each file write as 'kept' or 'ignored'.  A write is 'ignored' if a later code-restoration rewind targets a point before it, meaning the rewind reverted the file past this edit. Otherwise 'kept'.
 function classifyEdits() {
   EDIT_STATUS = {};
   for (var w = 0; w < FILE_WRITES.length; w++) {
@@ -790,8 +821,7 @@ function friendlyName(lineIdx) {
   return escapeHtml(raw.length > 50 ? raw.slice(0, 50) + '...' : raw);
 }
 
-// Render conversational view — groups lines into segments with branch detection.
-// Rewinds create fork points: the conversation branches from the rewind target.
+// Render conversational view — groups lines into segments with branch detection.  Rewinds create fork points: the conversation branches from the rewind target.
 function renderConversation() {
   var el = document.getElementById('line-list');
 
@@ -1178,8 +1208,7 @@ document.getElementById('open-btn').addEventListener('click', async function() {
       // Set ?file= param with the file name and reload
       var url = new URL(window.location);
       url.searchParams.set('file', file.name);
-      // Can't set full local path from picker for security reasons;
-      // load directly instead of reloading
+      // Can't set full local path from picker for security reasons; load directly instead of reloading
       loadJSONL(text, file.name);
     } catch(e) {
       if (e.name === 'AbortError') {

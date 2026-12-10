@@ -79,7 +79,9 @@
   }
   code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
 
-  /* ---------- header ---------- */
+  /*
+    ---------- header ----------
+  */
   header { max-width: 1240px; margin: 0 auto 16px; }
   h1 { font-size: 18px; font-weight: 650; }
   .sub { color: var(--ink-muted); font-size: 12.5px; margin-top: 2px; }
@@ -94,7 +96,9 @@
   .toolbar .spacer { flex: 1; }
   .legend { display: inline-flex; gap: 14px; color: var(--ink-muted); font-size: 12px; }
 
-  /* ---------- layout ---------- */
+  /*
+    ---------- layout ----------
+  */
   .wrap { max-width: 1240px; margin: 0 auto; display: flex; gap: 16px; align-items: flex-start; }
   .timeline {
     flex: 1; position: relative;
@@ -103,7 +107,9 @@
   }
   .rail { position: absolute; top: 0; left: 0; pointer-events: none; }
 
-  /* ---------- session headers ---------- */
+  /*
+    ---------- session headers ----------
+  */
   .session {
     height: 46px; padding-left: 100px; display: flex; align-items: center; gap: 10px;
     font-size: 12.5px; color: var(--ink-2);
@@ -115,7 +121,9 @@
   .session .line { flex: 1; border-top: 1px solid var(--grid); }
   .session.collapsed { opacity: 0.75; }
 
-  /* ---------- rows ---------- */
+  /*
+    ---------- rows ----------
+  */
   .row {
     height: 76px; padding: 10px 12px 10px 100px;
     display: flex; flex-direction: column; justify-content: center; gap: 5px;
@@ -171,7 +179,9 @@
   }
   .divider .line { flex: 1; border-top: 1px dashed var(--grid); }
 
-  /* ---------- selection / export bar ---------- */
+  /*
+    ---------- selection / export bar ----------
+  */
   .selectbar {
     position: sticky; bottom: 0; margin: 8px 12px 0 12px;
     display: flex; align-items: center; gap: 10px;
@@ -194,7 +204,9 @@
   .btn.primary { background: var(--sess-a); border-color: var(--sess-a); color: #fff; }
   .btn.small { padding: 4px 9px; font-size: 11px; }
 
-  /* ---------- inspector ---------- */
+  /*
+    ---------- inspector ----------
+  */
   aside {
     width: 360px; flex-shrink: 0; position: sticky; top: 24px;
     background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
@@ -277,7 +289,9 @@
 
     <svg class="rail" id="rail"></svg>
 
-    <!-- ============ session A ============ -->
+    <!--
+      ============ session A ============
+    -->
     <div class="session" data-color="var(--sess-a)">
       <span class="caret">&#9662;</span>
       <span class="swatch" style="background:var(--sess-a)"></span>
@@ -377,7 +391,9 @@
       </div>
     </div>
 
-    <!-- ============ session B ============ -->
+    <!--
+      ============ session B ============
+    -->
     <div class="session session-b" data-color="var(--sess-b)">
       <span class="caret">&#9662;</span>
       <span class="swatch" style="background:var(--sess-b)"></span>
@@ -411,7 +427,9 @@
       </div>
     </div>
 
-    <!-- ============ session C (collapsed) ============ -->
+    <!--
+      ============ session C (collapsed) ============
+    -->
     <div class="session collapsed" data-color="var(--sess-c)">
       <span class="caret">&#9656;</span>
       <span class="swatch" style="background:var(--sess-c)"></span>
@@ -657,8 +675,7 @@ drawRail();
 addEventListener('resize', drawRail);
 
 // ---- pick contiguity + selection bar ----
-// commit rows carry no checkbox and bump the segment counter: a pick range
-// must stay contiguous within one commit-bounded segment
+// commit rows carry no checkbox and bump the segment counter: a pick range must stay contiguous within one commit-bounded segment
 const boxes = [];
 {
   let seg = 0;

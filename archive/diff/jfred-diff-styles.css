@@ -1,6 +1,10 @@
-/* JFReD Diff Viewer — layout extending web-shared/jfred-styles.css */
+/*
+  JFReD Diff Viewer — layout extending web-shared/jfred-styles.css
+*/
 
-/* ─── Top half: 3 columns ──────────────────────────────────────── */
+/*
+  ─── Top half: 3 columns ────────────────────────────────────────
+*/
 .diff-top-half {
   flex: 1.5;
   display: flex;
@@ -8,7 +12,9 @@
   min-height: 0;
 }
 
-/* Left column: file tree + alllines stacked */
+/*
+  Left column: file tree + alllines stacked
+*/
 .diff-left-col {
   flex: 0 0 30%;
   min-width: 160px;
@@ -54,7 +60,9 @@
   padding: 4px 0;
 }
 
-/* Middle column: current file state */
+/*
+  Middle column: current file state
+*/
 .diff-mid-col {
   flex: 0 0 40%;
   min-width: 200px;
@@ -63,7 +71,9 @@
   overflow: hidden;
 }
 
-/* Right column: JSON inspector */
+/*
+  Right column: JSON inspector
+*/
 .diff-right-col {
   flex: 0 0 30%;
   min-width: 200px;
@@ -73,7 +83,9 @@
   border-left: 1px solid #333;
 }
 
-/* ─── Pane headers and bodies ──────────────────────────────────── */
+/*
+  ─── Pane headers and bodies ────────────────────────────────────
+*/
 .diff-pane-header {
   padding: 4px 8px;
   font-size: 11px;
@@ -93,7 +105,9 @@
   word-break: break-all;
 }
 
-/* ─── Bottom half: 3 columns ───────────────────────────────────── */
+/*
+  ─── Bottom half: 3 columns ─────────────────────────────────────
+*/
 .diff-bottom-half {
   flex: 1;
   display: flex;
@@ -114,7 +128,9 @@
   border-right: none;
 }
 
-/* ─── File tree styles ─────────────────────────────────────────── */
+/*
+  ─── File tree styles ───────────────────────────────────────────
+*/
 .tree-dir-hdr {
   display: flex;
   align-items: center;
@@ -157,7 +173,9 @@
   flex-shrink: 0;
 }
 
-/* ─── Hint bar ─────────────────────────────────────────────────── */
+/*
+  ─── Hint bar ───────────────────────────────────────────────────
+*/
 .hint-bar {
   padding: 3px 16px;
   font-size: 11px;
@@ -168,13 +186,17 @@
   min-height: 20px;
 }
 
-/* ─── Jump-to-step button in current state pane ────────────────── */
+/*
+  ─── Jump-to-step button in current state pane ──────────────────
+*/
 .jump-to-step-btn {
   margin: 4px 8px 4px 0;
   font-size: 11px;
 }
 
-/* ─── Edit selection checkboxes (edits-only mode) ──────────────── */
+/*
+  ─── Edit selection checkboxes (edits-only mode) ────────────────
+*/
 .al-edit-chk {
   width: 14px; height: 14px;
   margin-right: 4px;
@@ -184,12 +206,16 @@
 }
 .al-edit-selected { background: rgba(126, 207, 255, 0.12); }
 
-/* ─── Export bar ───────────────────────────────────────────────── */
+/*
+  ─── Export bar ─────────────────────────────────────────────────
+*/
 .edit-export-bar {
   display: inline-flex;
   gap: 4px;
   margin-left: auto;
 }
 
-/* ─── File-relevant highlight ──────────────────────────────────── */
+/*
+  ─── File-relevant highlight ────────────────────────────────────
+*/
 .al-file-relevant { background: rgba(126, 207, 255, 0.08); }

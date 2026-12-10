@@ -36,7 +36,9 @@
         overflow: hidden;
     }
 
-    /* ---------- toolbar ---------- */
+    /*
+      ---------- toolbar ----------
+    */
     #toolbar {
         flex: 0 0 auto;
         display: flex;
@@ -91,7 +93,9 @@
         font: 11px var(--mono);
     }
 
-    /* ---------- main layout ---------- */
+    /*
+      ---------- main layout ----------
+    */
     #content { flex: 1 1 auto; display: flex; min-height: 0; }
     #sidebar {
         flex: 0 0 240px;
@@ -133,7 +137,9 @@
     .session-item .sess-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); }
     .session-item .sess-meta .sess-uuid { color: var(--orange); }
 
-    /* ---------- splitters ---------- */
+    /*
+      ---------- splitters ----------
+    */
     .splitter-h {
         flex: 0 0 5px;
         cursor: row-resize;
@@ -150,7 +156,9 @@
     }
     .splitter-h:hover, .splitter-v:hover { background: var(--accent); }
 
-    /* ---------- timeline ---------- */
+    /*
+      ---------- timeline ----------
+    */
     #timeline {
         flex: 0 0 42%;
         min-height: 80px;
@@ -189,7 +197,9 @@
     .tl-main { flex: 1 1 auto; min-width: 0; }
     .tl-row.orphan .tl-main { opacity: 0.5; }
 
-    /* branch-graph gutter */
+    /*
+      branch-graph gutter
+    */
     .tl-graph { position: relative; flex: 0 0 30px; }
     .g-rail { position: absolute; top: 0; bottom: 0; width: 2px; }
     .g-rail.g-l1 { left: 9px; background: var(--accent); }
@@ -217,7 +227,9 @@
         border-top-right-radius: 10px;
     }
 
-    /* contiguous-pick rail */
+    /*
+      contiguous-pick rail
+    */
     .tl-pick { flex: 0 0 16px; text-align: center; }
     .tl-pick input { cursor: pointer; accent-color: var(--accent); }
     #selectbar {
@@ -233,14 +245,18 @@
     #selectbar.visible { display: flex; }
     #selectbar span { flex: 1 1 auto; }
 
-    /* contributing-node highlight while a commit is selected */
+    /*
+      contributing-node highlight while a commit is selected
+    */
     .tl-row.contrib .tl-line {
         box-shadow: inset 3px 0 0 var(--orange);
         background: rgba(210, 146, 68, 0.09);
     }
     .tl-row.contrib.selected .tl-line { background: var(--sel); }
 
-    /* commit rows */
+    /*
+      commit rows
+    */
     .commit-label {
         flex: 0 0 auto;
         font-family: var(--mono);
@@ -328,7 +344,9 @@
     .tl-bubble.role-tool { border-left-color: var(--orange); background: #2b2620; }
     .tl-bubble.role-script { border-left-color: #2f9d94; background: #1c2827; }
 
-    /* ---------- details ---------- */
+    /*
+      ---------- details ----------
+    */
     #details {
         flex: 1 1 auto;
         min-height: 80px;
@@ -435,7 +453,9 @@
     .rev-actions { display: flex; flex-wrap: wrap; gap: 3px; }
     .rev-actions button { font-size: 9px; padding: 1px 5px; }
 
-    /* ---------- JSON view ---------- */
+    /*
+      ---------- JSON view ----------
+    */
     pre.json {
         font-family: var(--mono);
         font-size: 11px;
@@ -448,7 +468,9 @@
     .j-num { color: #e8a45c; }
     .j-bool { color: #d2a8ff; }
 
-    /* ---------- diff view ---------- */
+    /*
+      ---------- diff view ----------
+    */
     .diff { font-family: var(--mono); font-size: 11px; padding: 4px 0; min-width: max-content; }
     .diff-line { display: flex; white-space: pre; }
     .diff-ln {
@@ -493,7 +515,9 @@
         white-space: pre;
     }
 
-    /* ---------- console ---------- */
+    /*
+      ---------- console ----------
+    */
     #console-row {
         flex: 0 0 180px;
         min-height: 60px;
@@ -614,7 +638,9 @@
 <script>
 "use strict";
 
-/* ============================ fake data ============================ */
+/*
+  ============================ fake data ============================
+*/
 
 var SESSION_A = "3f9c2b7a-41d6-4e08-9b3a-6c2f8d1e5a70";
 var SESSION_B = "8d41e6c0-92bf-47a3-8c15-0e7b3f6a2d94";
@@ -858,7 +884,9 @@ var CONSOLE_LINES = [
     "[jfred] project ready (26 timeline entries)"
 ];
 
-/* ============================ helpers ============================ */
+/*
+  ============================ helpers ============================
+*/
 
 function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -871,7 +899,9 @@ function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-/* ============================ state ============================ */
+/*
+  ============================ state ============================
+*/
 
 var state = {
     selectedRow: -1,       // timeline index, -1 = none
@@ -883,7 +913,9 @@ var state = {
     currentDiff: null      // { label, lines } while a diff is displayed
 };
 
-/* ============================ sidebar ============================ */
+/*
+  ============================ sidebar ============================
+*/
 
 function renderSidebar() {
     var container = document.getElementById("sidebar-files");
@@ -944,7 +976,9 @@ function markSidebarSelection() {
     });
 }
 
-/* ============================ timeline ============================ */
+/*
+  ============================ timeline ============================
+*/
 
 function firstLine(text) {
     return text.split("\n")[0];
@@ -1041,7 +1075,9 @@ function renderTimeline() {
     });
 }
 
-/* contiguous picks: clicking a distant checkbox extends the range through everything between */
+/*
+  contiguous picks: clicking a distant checkbox extends the range through everything between
+*/
 var pick = { min: -1, max: -1 };
 
 function togglePick(i) {
@@ -1117,7 +1153,9 @@ function findContributingRows(commitIdx) {
     return contrib;
 }
 
-/* ============================ details: message mode ============================ */
+/*
+  ============================ details: message mode ============================
+*/
 
 function renderDetailsMessageMode() {
     var msg = MESSAGES[state.selectedRow];
@@ -1150,7 +1188,9 @@ function appendFileList(left, files) {
     });
 }
 
-/* ============================ details: commit mode ============================ */
+/*
+  ============================ details: commit mode ============================
+*/
 
 function renderDetailsCommitMode() {
     var commit = MESSAGES[state.selectedRow];
@@ -1238,7 +1278,9 @@ function tintJson(text) {
     );
 }
 
-/* ============================ diff view ============================ */
+/*
+  ============================ diff view ============================
+*/
 
 function parseHunkHeader(raw) {
     var m = raw.match(/@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
@@ -1366,7 +1408,9 @@ function setDiffMode(mode) {
 document.getElementById("dm-columns").addEventListener("click", function () { setDiffMode("columns"); });
 document.getElementById("dm-inline").addEventListener("click", function () { setDiffMode("inline"); });
 
-/* ============================ details: file revisions mode ============================ */
+/*
+  ============================ details: file revisions mode ============================
+*/
 
 function enterFileMode(path) {
     state.detailsMode = "file";
@@ -1418,7 +1462,9 @@ function renderDetailsFileMode() {
     showDiffView(file.path + " — revision #" + (state.selectedRev + 1), DIFFS[rev.diff]);
 }
 
-/* ============================ console ============================ */
+/*
+  ============================ console ============================
+*/
 
 function collapseConsole() {
     document.getElementById("rightcol").classList.add("console-collapsed");
@@ -1448,7 +1494,9 @@ function simulateLoading() {
 document.getElementById("console-hide").addEventListener("click", collapseConsole);
 document.getElementById("console-show").addEventListener("click", expandConsole);
 
-/* ============================ toolbar ============================ */
+/*
+  ============================ toolbar ============================
+*/
 
 var FAKE_PROJECTS = [
     "s86-concurrent-overlap-rewind-code",
@@ -1494,7 +1542,9 @@ function initToolbar() {
     document.addEventListener("click", hideToolbarPopovers);
 }
 
-/* ============================ splitters ============================ */
+/*
+  ============================ splitters ============================
+*/
 
 function makeSplitter(splitterId, paneId, axis, invert, minPx) {
     var splitter = document.getElementById(splitterId);
@@ -1528,7 +1578,9 @@ makeSplitter("split-td", "timeline", "y", false, 80);
 makeSplitter("split-lr", "details-left", "x", false, 140);
 makeSplitter("split-dc", "console-row", "y", true, 60);
 
-/* ============================ boot ============================ */
+/*
+  ============================ boot ============================
+*/
 
 initToolbar();
 renderSessions();

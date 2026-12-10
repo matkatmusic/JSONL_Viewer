@@ -72,7 +72,9 @@ h2 .opt { color: var(--accent); }
 <h1>Partial reconstruction — pick a treatment</h1>
 <div class="sub">All three assume the engine emits per-revision recovered / unrecoverable state with a reason. Palette + classes borrowed from the live webapp styles.css.</div>
 
-<!-- ============ OPTION A ============ -->
+<!--
+  ============ OPTION A ============
+-->
 <h2><span class="opt">Option A</span> — Banner + inline gap markers</h2>
 <div class="note">Session banner with counts; unrecoverable spans appear as dashed gap rows in the timeline, and missing revisions render as dashed grayed cards in the revision stepper.</div>
 <div class="app">
@@ -92,7 +94,9 @@ h2 .opt { color: var(--accent); }
   </div>
 </div>
 
-<!-- ============ OPTION B ============ -->
+<!--
+  ============ OPTION B ============
+-->
 <h2><span class="opt">Option B</span> — Banner only</h2>
 <div class="note">One session-level warning with counts and a details tooltip; timeline and stepper show only what was recovered — gaps are not marked inline.</div>
 <div class="app">
@@ -111,7 +115,9 @@ h2 .opt { color: var(--accent); }
   <div class="tip">rev 3 silently absent — user only learns it existed from the banner count.</div>
 </div>
 
-<!-- ============ OPTION C ============ -->
+<!--
+  ============ OPTION C ============
+-->
 <h2><span class="opt">Option C</span> — Coverage strip per file</h2>
 <div class="note">Banner plus a per-file coverage bar in the file list — one segment per revision, red = unrecoverable. Clicking a red segment opens a popover with the reason.</div>
 <div class="app">

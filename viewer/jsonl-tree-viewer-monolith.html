@@ -198,11 +198,7 @@ function buildVisibleTree(entries) {
     };
   }
 
-  // Thread orphan nodes (null or unresolved parentUuid) into file order by
-  // attaching each to its immediate predecessor. Without this, a disconnected
-  // subtree renders as a separate root *after* the entire conversation, stranding
-  // early-sequence nodes (e.g. session-init attachments) at the bottom of the
-  // tree. The earliest entry by line stays the sole genuine root.
+  // Thread orphan nodes (null or unresolved parentUuid) into file order by attaching each to its immediate predecessor. Without this, a disconnected subtree renders as a separate root *after* the entire conversation, stranding early-sequence nodes (e.g. session-init attachments) at the bottom of the tree. The earliest entry by line stays the sole genuine root.
   var ordered = Object.keys(rawMap).map(function(k){ return rawMap[k]; })
                       .sort(function(a, b){ return a.lineIndex - b.lineIndex; });
   for (var oi = 1; oi < ordered.length; oi++) {
@@ -279,12 +275,7 @@ function buildVisibleTree(entries) {
     }
   }
 
-  // Pure-attachment side-children (an attachment whose entire subtree is attachments)
-  // are context notes, not conversational forks. Move them out of visibleChildren into
-  // attachKids so they render as collapsed children instead of forcing a branch — a
-  // branch would otherwise nest the whole conversation one level deeper at every turn,
-  // making indentation grow without bound. Attachment chains that lead back into the
-  // conversation (subtree contains a user/assistant/system node) stay in the main flow.
+  // Pure-attachment side-children (an attachment whose entire subtree is attachments) are context notes, not conversational forks. Move them out of visibleChildren into attachKids so they render as collapsed children instead of forcing a branch — a branch would otherwise nest the whole conversation one level deeper at every turn, making indentation grow without bound. Attachment chains that lead back into the conversation (subtree contains a user/assistant/system node) stay in the main flow.
   function subtreeAllAttachments(n) {
     if (n.entryType !== 'attachment') return false;
     for (var i = 0; i < n.visibleChildren.length; i++) {
@@ -541,8 +532,7 @@ function renderTree(tree) {
         html += renderSingle(node, depth, []); i++;
       }
     }
-    // Flush any trailing buffered plumbing (otherwise nodes at the end of a
-    // chain — e.g. final tool_use/thinking or system summaries — vanish).
+    // Flush any trailing buffered plumbing (otherwise nodes at the end of a chain — e.g. final tool_use/thinking or system summaries — vanish).
     for (var fb = 0; fb < buf.length; fb++) html += renderPlumbing(buf[fb], depth);
     buf = [];
 

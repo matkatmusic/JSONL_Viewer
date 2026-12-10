@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loading-progress overhaul — mockup (real capture)</title>
 <style>
-  /* Theme vars lifted from webapp/styles.css so the mockup reads like the real app. */
+  /*
+    Theme vars lifted from webapp/styles.css so the mockup reads like the real app.
+  */
   :root {
     --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
     --ui: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -137,8 +139,7 @@ function setLabel(t){ $("stageLabel").textContent = t; }
 function stageDeterminate(frac){ $("stageTrack").classList.remove("indeterminate"); $("stageFill").style.width = `${frac*100}%`; }
 function stageShimmer(){ if (mode==="new") $("stageTrack").classList.add("indeterminate"); else { $("stageTrack").classList.remove("indeterminate"); } }
 
-// A silent, blocking step (serialize / transfer / parse). OLD: frozen, label stuck on prev line.
-// NEW: honest label + shimmer + the elapsed clock keeps ticking, so the screen visibly moves.
+// A silent, blocking step (serialize / transfer / parse). OLD: frozen, label stuck on prev line.  NEW: honest label + shimmer + the elapsed clock keeps ticking, so the screen visibly moves.
 async function silentStep(phaseIdx, label, ms, frozenLabel){
   $("phaseName").textContent = PHASES[phaseIdx];
   $("phaseCount").textContent = mode==="new" ? `· phase ${phaseIdx+1} of 6` : "";

@@ -118,7 +118,9 @@
   .n-anchor { background: var(--c-anchor); }
   .n-disk   { background: transparent; border: 3px double var(--c-disk); }
 
-  /* right half: details top / diff bottom */
+  /*
+    right half: details top / diff bottom
+  */
   .right { width: 44%; min-width: 340px; flex: none; border-left: 1px solid var(--border);
     background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
   .details { flex: 1; overflow-y: auto; padding: 14px 18px; min-height: 0; }
@@ -190,9 +192,9 @@
           <span>dimmed = ignored (rewound branch)</span>
         </div>
       </div>
-      <!-- shown only while a segment is selected; REUSES the existing webapp
-           Changes view (Fork-style file tree + diff) — this block is a mock
-           of that view, not a new component. -->
+      <!--
+        shown only while a segment is selected; REUSES the existing webapp Changes view (Fork-style file tree + diff) — this block is a mock of that view, not a new component.
+      -->
       <div class="diffview hidden" id="diffview"></div>
     </aside>
   </div>

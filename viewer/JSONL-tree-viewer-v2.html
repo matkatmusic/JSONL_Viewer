@@ -18,7 +18,9 @@ body {
 .top-area { padding: 20px 20px 0 20px; flex-shrink: 0; }
 h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 
-/* Toolbar */
+/*
+  Toolbar
+*/
 .toolbar {
   display: flex; align-items: center; gap: 12px;
   margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #333;
@@ -31,7 +33,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 .toolbar-btn:hover { background: #3a3a5e; border-color: #7ecfff; }
 .file-info { color: #888; font-size: 12px; }
 
-/* Line list */
+/*
+  Line list
+*/
 .line-list { flex: 1; overflow: auto; padding: 0 20px 20px 20px; }
 .line-row {
   padding: 2px 4px;
@@ -50,8 +54,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 .line-row.expanded { white-space: pre-wrap; word-break: break-all; }
 .line-row.expanded .line-num { display: none; }
 
-/* Subtype colors — user (green ~120°) and agent (orange ~30°) pop;
-   everything else spreads across the opposite side of the wheel (180°–360°) */
+/*
+  Subtype colors — user (green ~120°) and agent (orange ~30°) pop; everything else spreads across the opposite side of the wheel (180°–360°)
+*/
 .line-row.stype-user-prompt .line-text { color: #00ff41; font-weight: bold; }
 .line-row.stype-assistant-text .line-text { color: #ff6d00; font-weight: bold; }
 .line-row.stype-assistant-thinking .line-text { color: #90a4ae; }
@@ -70,13 +75,17 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 .line-row.stype-attach-task .line-text { color: #ec407a; }
 .line-row.stype-attach-other .line-text { color: #8c9eff; }
 
-/* Checkbox selection */
+/*
+  Checkbox selection
+*/
 .sel-chk { appearance: none; width: 14px; height: 14px; border: 1px solid #555; border-radius: 2px; background: transparent; cursor: pointer; vertical-align: middle; margin-right: 4px; position: relative; flex-shrink: 0; }
 .sel-chk:checked { background: #7ecfff; border-color: #7ecfff; }
 .sel-chk:checked::after { content: '✓'; position: absolute; top: -2px; left: 1px; font-size: 12px; color: #1a1a2e; font-weight: bold; }
 .line-row.selected { background: #2a2a4e; outline: 1px solid #444; }
 
-/* Inspector panel */
+/*
+  Inspector panel
+*/
 .inspect-panel { background: #16213e; border-top: 2px solid #444; display: none; height: 38vh; flex-shrink: 0; overflow: hidden; }
 .inspect-panel.show { display: flex; flex-direction: column; }
 .inspect-resize { height: 6px; cursor: ns-resize; background: transparent; flex-shrink: 0; }
@@ -91,14 +100,18 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 .inspect-close:hover { color: #fff; }
 #inspect-content { padding: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-all; overflow: auto; flex: 1; }
 
-/* Syntax highlighting */
+/*
+  Syntax highlighting
+*/
 .json-key { color: #82aaff; font-weight: bold; }
 .json-string { color: #c3e88d; }
 .json-number { color: #f78c6c; }
 .json-boolean { color: #ffcb6b; }
 .json-null { color: #f07178; }
 
-/* Diff styles */
+/*
+  Diff styles
+*/
 .diff-view { font-size: 12px; line-height: 1.5; }
 .diff-hunk { border-bottom: 1px solid #21262d; }
 .diff-line { padding: 0 12px; white-space: pre-wrap; word-break: break-all; }
@@ -121,18 +134,24 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 .diff-pane-header:first-child { border-right: 1px solid #21262d; }
 .diff-pane-label { color: #7ecfff; font-size: 12px; }
 
-/* Type gating — dim non-matching rows when first diff line is selected */
+/*
+  Type gating — dim non-matching rows when first diff line is selected
+*/
 .line-row.cmp-disabled { opacity: 0.2; }
 .line-row.cmp-disabled .sel-chk { cursor: default; }
 
-/* Clickable links in inspector */
+/*
+  Clickable links in inspector
+*/
 .jump-link { color: #ffb74d; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
 .jump-link:hover { color: #fff; background: rgba(255,183,77,0.2); border-radius: 2px; }
 
 
 .nav-sep { color: #333; margin: 0 2px; }
 
-/* Filter bar */
+/*
+  Filter bar
+*/
 .filter-bar { display: none; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #333; }
 .filter-bar.visible { display: flex; }
 .filter-chip { background: #2a2a4e; color: #7ecfff; border: 1px solid #444; border-radius: 12px; padding: 2px 10px; font-family: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
@@ -144,7 +163,9 @@ h1 { color: #7ecfff; font-size: 16px; margin-bottom: 8px; }
 .filter-search:focus { border-color: #7ecfff; outline: none; }
 .filter-pos { color: #666; font-size: 11px; margin-left: 4px; }
 
-/* Empty / error states */
+/*
+  Empty / error states
+*/
 .empty-state { color: #666; margin-top: 40px; text-align: center; font-size: 14px; }
 .error-state { color: #f44336; margin-top: 40px; text-align: center; font-size: 14px; }
 </style>
@@ -399,8 +420,7 @@ document.getElementById('open-btn').addEventListener('click', async function() {
       // Set ?file= param with the file name and reload
       var url = new URL(window.location);
       url.searchParams.set('file', file.name);
-      // Can't set full local path from picker for security reasons;
-      // load directly instead of reloading
+      // Can't set full local path from picker for security reasons; load directly instead of reloading
       loadJSONL(text, file.name);
     } catch(e) { if (e.name === 'AbortError') return; }
   }
@@ -671,9 +691,7 @@ document.getElementById('line-list').addEventListener('click', function(e) {
   document.getElementById('line-list').innerHTML =
     '<div class="empty-state">Loading ' + escapeHtml(fileUrl) + '...</div>';
 
-  // For absolute paths: the HTTP server only serves from its working directory.
-  // Try fetching as-is first (works for relative paths and symlinks).
-  // If it fails and the path looks absolute, show instructions.
+  // For absolute paths: the HTTP server only serves from its working directory.  Try fetching as-is first (works for relative paths and symlinks).  If it fails and the path looks absolute, show instructions.
   fetch(fileUrl)
     .then(function(r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + r.statusText);

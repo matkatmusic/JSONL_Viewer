@@ -1,4 +1,6 @@
-/* Styles for the JSONL Conversation Tree Viewer. */
+/*
+  Styles for the JSONL Conversation Tree Viewer.
+*/
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;

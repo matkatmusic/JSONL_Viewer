@@ -760,7 +760,7 @@
           "comparedVia": "on-disk"
         },
         {
-          "filename": "jsonl-tree-viewer.ts",
+          "filename": "jsonlTreeViewer.ts",
           "repoPath": null,
           "jsonlFile": "3b6806e4-bb89-49f3-ba34-2cb18788fbf1 copy.jsonl",
           "status": "PASS",
@@ -826,7 +826,7 @@
           "comparedVia": "on-disk"
         },
         {
-          "filename": "jsonl-tree-viewer.ts",
+          "filename": "jsonlTreeViewer.ts",
           "repoPath": null,
           "jsonlFile": "3b6806e4-bb89-49f3-ba34-2cb18788fbf1.jsonl",
           "status": "PASS",

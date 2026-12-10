@@ -35,7 +35,9 @@
   <button data-tab="t5">5 · Viewer request path</button>
 </nav>
 
-<!-- ============================= TAB 1: 5 STEPS ============================= -->
+<!--
+  ============================= TAB 1: 5 STEPS =============================
+-->
 <div class="tab active" id="t1">
   <p class="caption">The whole engine at maximum zoom-out. In C++ terms: a pure transform pipeline —
   <code>vector&lt;TranscriptRecord&gt;</code> flows in, gets enriched into <code>vector&lt;FileEvent&gt;</code> per file,
@@ -90,7 +92,9 @@ JSONL never stored" .-> S4
   </div>
 </div>
 
-<!-- ============================= TAB 2: 15 STEPS ============================= -->
+<!--
+  ============================= TAB 2: 15 STEPS =============================
+-->
 <div class="tab" id="t2">
   <p class="caption">Same pipeline, one level down. Steps 8–15 are the interesting part: inside
   <code>reconstructFileOver()</code> the event list is rewritten by a <b>fixed-order chain of repair passes</b>
@@ -186,7 +190,9 @@ the same core (7–15)"| P7
   <p class="legend">⛁ / green = reader-gated repair pass: pure no-op when no file-history backups exist. Amber = the extract/replay core. seedBaseCommitBeacon is override-gated (repoDir+baseCommit), not reader-gated.</p>
 </div>
 
-<!-- ============================= TAB 3: CALL GRAPH ============================= -->
+<!--
+  ============================= TAB 3: CALL GRAPH =============================
+-->
 <div class="tab" id="t3">
   <p class="caption">Function-level call graph, grouped by module (one subgraph ≈ one <code>.ts</code> file / subsystem).
   Diamonds are real branch points; everything inside "per-file repair chain" runs unconditionally in the order shown.
@@ -194,10 +200,10 @@ the same core (7–15)"| P7
   <div class="diagram">
 <pre class="mermaid">
 flowchart LR
-    subgraph CLI["reconstruction_cli.ts"]
+    subgraph CLI["reconstructionCli.ts"]
         runCli["runCli(argv)"]
         parseArgs["parseArgs → resolveGraphFlags
-(reconstruction_cli_args.ts;
+(reconstructionCliArgs.ts;
 bare CLI ⇒ both DAGs on)"]
         buildSR["buildSidecarReader"]
         dispatch{"flag
@@ -259,7 +265,7 @@ collectHeadUuids · collectAncestorUuids ·
 collectDescendantUuids · indexRecordsByUuid"]
     end
 
-    subgraph ENGINE["orchestration (reconstruction_engine.ts)"]
+    subgraph ENGINE["orchestration (reconstructionEngine.ts)"]
         reconstructBranches["reconstructBranches
 → BranchedReconstruction"]
         reconstructAll["reconstructAll →
@@ -269,7 +275,7 @@ selectLiveBranch"]
 files it changed post-rewind)"]
     end
 
-    subgraph CORE["per-file repair chain (reconstruction_branches.ts :: reconstructFileOver) — fixed order, memoized per records identity via getDerivedCaches (reconstruction_corpus.ts)"]
+    subgraph CORE["per-file repair chain (reconstructionBranches.ts :: reconstructFileOver) — fixed order, memoized per records identity via getDerivedCaches (reconstructionCorpus.ts)"]
         filesOver["reconstructFilesOver
 (discover final paths +
 script-created paths)"]
@@ -278,9 +284,9 @@ script-created paths)"]
         lineage["② lineage filter
 buildRenameChain ·
 eventBelongsToLineage
-(reconstruction_lineage.ts)"]
+(reconstructionLineage.ts)"]
         baseCommit["②b seedBaseCommitBeacon
-(reconstruction_base_commit.ts —
+(reconstructionBaseCommit.ts —
 override-gated, Tier-1 commit bytes)"]
     seedCopy["③ seedCopyEvents
 (recursive reconstructFileOver
@@ -342,7 +348,7 @@ sha256(script + sorted seeded
 contents) → outcome, LRU 256,
 failed runs memoized too,
 disk-mirrored memo"]
-        execGate["reconstruction_exec_gate.ts
+        execGate["reconstructionExecGate.ts
 consent gate: CLI/tests default ON,
 viewer boots OFF until consented"]
         spawnPy["spawnSandboxRun
@@ -368,7 +374,7 @@ carries the Bash record's uuid for
 the viewer's JSONL-line jump"]
     end
 
-    subgraph CACHE["cache_lru.ts / reconstruction_corpus.ts / viewer_api_records.ts"]
+    subgraph CACHE["cacheLru.ts / reconstructionCorpus.ts / viewerApiRecords.ts"]
         lru["getCachedValueRefreshingRecency ·
 evictLeastRecentlyUsedEntries
 (plain-Map LRU; backs the corpus's
@@ -389,7 +395,7 @@ reverseEditFromAfter"]
 
     subgraph VIEWS["renderers"]
         renderList["renderHistoryList
-(reconstruction_render_list.ts —
+(reconstructionRenderList.ts —
 default compact list)"]
         renderVerbose["renderVerbose"]
         renderDiff["renderDiff"]
@@ -517,7 +523,9 @@ commit hard-stops)
   <p class="legend">⛁ = reader-gated (no-op without file-history backups) · ②b = override-gated (repoDir+baseCommit) · red = shells out (<code>python3</code> sandbox / <code>git</code>) · amber = extract→replay core · purple = content-keyed caching (a repeat (script, pre-state) input never re-spawns; s84: 25s → 7s).</p>
 </div>
 
-<!-- ============================= TAB 4: COVERAGE CHECKER ============================= -->
+<!--
+  ============================= TAB 4: COVERAGE CHECKER =============================
+-->
 <div class="tab" id="t4">
   <p class="caption"><code>scripts/check_scenario_coverage.ts</code> is the engine's integration-test harness.
   For every executed scenario it asks: <i>can the engine, given only the session JSONL(s) + file-history backups,
@@ -532,7 +540,7 @@ flowchart TD
         main["main(argv)
 filter = scenario id · --onlyFailing"]
         listCov["listCoveredScenarios
-(coverage_scenarios.ts)
+(coverageScenarios.ts)
 scan scenarios/executed/ for dirs with
 .step_states/ + ≥1 *.jsonl"]
         emptyGate{"filter set but
@@ -559,7 +567,7 @@ byte-for-byte?"}
 LATER folder match?"}
         mismatch["buildStepMismatch
 selectBestEngineStep → firstDifferingFile
-(coverage_compare.ts)
+(coverageCompare.ts)
 → firstLineDifference ('expected… got…')
 + jsonlLineFor + renderStepProvenance"]
         printRes["printResult
@@ -604,7 +612,7 @@ the differing file?)"]
 ground-truth file trees")]
     jsonls[("scenario session
 *.jsonl files")]
-    ledger["coverage_ledger.ts
+    ledger["coverageLedger.ts
 (sibling entrypoint: same sweep,
 persists PASS/FAIL + timestamps
 to plans/coverage-ledger.md)"]
@@ -651,7 +659,9 @@ checkScenarioResilient"| resilient
   <p class="legend">Run: <code>npx tsx scripts/check_scenario_coverage.ts [scenarioId] [--onlyFailing]</code> · exit 0 = all reproduced, 1 = mismatches, 2 = filter matched nothing.</p>
 </div>
 
-<!-- ============================= TAB 5: VIEWER REQUEST PATH ============================= -->
+<!--
+  ============================= TAB 5: VIEWER REQUEST PATH =============================
+-->
 <div class="tab" id="t5">
   <p class="caption"><code>src/viewer_server.ts</code> wraps the engine in a tiny HTTP server for the browser viewer.
   <code>handleRequest</code> is a plain if/else route chain: static files come from <code>webapp/</code>
@@ -659,9 +669,9 @@ checkScenarioResilient"| resilient
   <code>/api/document</code> is the heavy path — it runs the full reconstruction pipeline from tabs 1–3, guarded by a
   <b>consent gate</b> (script runs never execute until the client resends with <code>allowScripts</code>) and warmed by
   three LRU caches so a repeat request never re-parses, re-builds, or re-runs a sandboxed script.
-  Build-heavy route handlers live in <code>viewer_server_routes.ts</code>; the consent gate is
-  <code>reconstruction_exec_gate.ts</code> (the server boots impure stages OFF and enables them only for a
-  consented build); the document cache persists to disk (<code>reconstruction_document_cache.ts</code>) so a
+  Build-heavy route handlers live in <code>viewerServerRoutes.ts</code>; the consent gate is
+  <code>reconstructionExecGate.ts</code> (the server boots impure stages OFF and enables them only for a
+  consented build); the document cache persists to disk (<code>reconstructionDocumentCache.ts</code>) so a
   respawned server reloads a finished build in sub-seconds.</p>
   <div class="diagram">
 <pre class="mermaid">
@@ -716,9 +726,9 @@ reconstructBranches →
 buildReconstructionDocument"]
     end
 
-    subgraph CACHES["caches — cache_lru.ts primitives; ARTIFACT_CACHE_CAPACITY = 8 in viewer_api_records.ts"]
+    subgraph CACHES["caches — cacheLru.ts primitives; ARTIFACT_CACHE_CAPACITY = 8 in viewerApiRecords.ts"]
         parsedCache["parsedRecordsCache (LRU 8)
-(viewer_api_records.ts)
+(viewerApiRecords.ts)
 key = transcript-set stamp
 hit replays per-record progress and
 returns the SAME array →
@@ -769,7 +779,7 @@ disk-backed: .cache/sandbox-memo.json"]
     style sandboxMemo fill:#ede9fe,stroke:#7c3aed
 </pre>
   </div>
-  <p class="legend">Run: <code>npx tsx src/viewer_server.ts</code> · open <code>http://127.0.0.1:&lt;port&gt;/</code> · purple = LRU caches (<code>cache_lru.ts</code>) · amber = consent gate · red = 400 trust-boundary catch · green = full engine build (tabs 1–3).</p>
+  <p class="legend">Run: <code>npx tsx src/viewer_server.ts</code> · open <code>http://127.0.0.1:&lt;port&gt;/</code> · purple = LRU caches (<code>cacheLru.ts</code>) · amber = consent gate · red = 400 trust-boundary catch · green = full engine build (tabs 1–3).</p>
 </div>
 
 <script type="module">
