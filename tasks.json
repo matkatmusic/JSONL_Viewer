@@ -82,8 +82,8 @@
       "plans/166-per-file-target.md",
       "plans/166-per-file-sweep-results.jsonl",
       "plans/166-per-file-sweep-table.md",
-      "jfred/src/per_file_sweep_report.ts",
-      "jfred/scripts/per_file_sweep.ts"
+      "jfred/src/perFileSweepReport.ts",
+      "jfred/scripts/perFileSweep.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -134,26 +134,26 @@
   },
   {
     "taskNumber": 226,
-    "title": "per_file_sweep.ts appends a trailing newline when rendering revisions, so files without one can never blob-match",
+    "title": "perFileSweep.ts appends a trailing newline when rendering revisions, so files without one can never blob-match",
     "goal": [
-      "- jfred/scripts/per_file_sweep.ts no longer appends an unconditional trailing newline when rendering a revision",
-      "- A test in jfred/tests/per_file_sweep.test.ts with a fixture whose last line has no newline passes the blob match",
+      "- jfred/scripts/perFileSweep.ts no longer appends an unconditional trailing newline when rendering a revision",
+      "- A test in jfred/tests/perFileSweep.test.ts with a fixture whose last line has no newline passes the blob match",
       "- cd jfred && npm test passes"
     ],
     "notInScope": [
-      "- Any change to the engine's LineEntry vocabulary or reconstruction_steps.ts; the engine is already correct"
+      "- Any change to the engine's LineEntry vocabulary or reconstructionSteps.ts; the engine is already correct"
     ],
-    "description": "The engine no longer appends a newline (jfred/src/reconstruction_steps.ts renders linesTextOf(revision).join(\"\\n\") and exports stripTrailingNewline). The stale unconditional + \"\\n\" survives only in jfred/scripts/per_file_sweep.ts, so the sweep still mis-hashes files whose real bytes do not end in a newline (the 2 baselineBlobMatched=false rows in the task-187 M sweep). Make the sweep script render revisions the same way the engine does, and add a test in jfred/tests/per_file_sweep.test.ts with a fixture file that lacks a trailing newline. User decision 2026-09-08: no engine vocabulary change; this is the sweep-script fix only.",
+    "description": "The engine no longer appends a newline (jfred/src/reconstructionSteps.ts renders linesTextOf(revision).join(\"\\n\") and exports stripTrailingNewline). The stale unconditional + \"\\n\" survives only in jfred/scripts/perFileSweep.ts, so the sweep still mis-hashes files whose real bytes do not end in a newline (the 2 baselineBlobMatched=false rows in the task-187 M sweep). Make the sweep script render revisions the same way the engine does, and add a test in jfred/tests/perFileSweep.test.ts with a fixture file that lacks a trailing newline. User decision 2026-09-08: no engine vocabulary change; this is the sweep-script fix only.",
     "modifiableFiles": [
-      "jfred/scripts/per_file_sweep.ts",
-      "jfred/tests/per_file_sweep.test.ts"
+      "jfred/scripts/perFileSweep.ts",
+      "jfred/tests/perFileSweep.test.ts"
     ],
     "readOnlyFiles": [
       "*"
     ],
     "schemaVersion": "1.0.1",
     "hasTests": true,
-    "tests": "cd jfred && npm test; new test in jfred/tests/per_file_sweep.test.ts renders a revision whose last line lacks a newline and asserts the blob hash matches",
+    "tests": "cd jfred && npm test; new test in jfred/tests/perFileSweep.test.ts renders a revision whose last line lacks a newline and asserts the blob hash matches",
     "difficulty": 9
   },
   {
@@ -170,11 +170,11 @@
     ],
     "description": "Task-187 finding (2026-07-25): of the 28 one-revision ladders in the M sweep, 27 are the engine being correct — those files have zero write-class tool_uses across the 156 transcripts, so there is nothing to recover. The 28th, tests/test_git_lib.py, is a REAL gap: it has one recorded Edit tool_use and the reconstruction still emits only the gitBase baseline revision, i.e. the Edit contributed no revision at all. This is the smallest known reproducer of a dropped-edit gap in the jot dataset, so it is the cheapest place to diagnose the mechanism. Sweep settings: repo ~/Programming/jot, baseline 793e65241902f276caf5f5c28d539269e7d36d11, projects ~/Programming/jot-recovery/claude-data/projects/-Users-matkatmusicllc-Programming-jot, file-history ~/Programming/jot-recovery/claude-data/file-history. Evidence: plans/166-per-file-target.md, section \"Task 187 — the M-file sweep (68 files)\".",
     "modifiableFiles": [
-      "jfred/src/reconstruction_target.ts",
-      "jfred/src/reconstruction_engine.ts",
-      "jfred/src/reconstruction_branch.ts",
-      "jfred/src/reconstruction_base_commit.ts",
-      "jfred/scripts/per_file_sweep.ts",
+      "jfred/src/reconstructionTarget.ts",
+      "jfred/src/reconstructionEngine.ts",
+      "jfred/src/reconstructionBranch.ts",
+      "jfred/src/reconstructionBaseCommit.ts",
+      "jfred/scripts/perFileSweep.ts",
       "plans/166-per-file-target.md"
     ],
     "readOnlyFiles": [
@@ -200,11 +200,11 @@
     ],
     "description": "Task-187 finding (2026-07-25): after triage, nine of the 46 diskMatched=false rows are genuine gaps — their current working-tree bytes DO appear somewhere in the 11,748 recorded file-history snapshots, so an engine could in principle reach them, but reconstruction stops short. They are README.md (58 revisions), common/scripts/plate/spawn_summary_agent.py (56), common/scripts/plate_dispatcher.py (24), tests/test_jot_buildcmd.py (20), common/scripts/debate_lib.py (20), CHANGELOG.md (17), common/scripts/todo_lib.py (16), scripts/jot_plugin_orchestrator.py (10), tests/test_util_filelock.py (1). Approach (user decision 2026-09-08): first look for one common mechanism across all nine; only fall back to the per-file re-seed loop for files the common fix does not reach. Evidence: plans/166-per-file-target.md, section \"Task 187 — the M-file sweep (68 files)\".",
     "modifiableFiles": [
-      "jfred/scripts/per_file_sweep.ts",
-      "jfred/src/reconstruction_target.ts",
-      "jfred/src/reconstruction_engine.ts",
-      "jfred/src/reconstruction_branch.ts",
-      "jfred/src/reconstruction_trunk.ts"
+      "jfred/scripts/perFileSweep.ts",
+      "jfred/src/reconstructionTarget.ts",
+      "jfred/src/reconstructionEngine.ts",
+      "jfred/src/reconstructionBranch.ts",
+      "jfred/src/reconstructionTrunk.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -225,7 +225,7 @@
     "title": "Extend the task-224 seed clamp to the two sibling backup stampers",
     "goal": [
       "- A reproducing scenario exists demonstrating backupAfterWriteFor or backupWritesFor emitting an out-of-order (non-monotonic) seed",
-      "- clampSeedBetweenPreviousAndEdit is applied at reversedEditBaseSeed (reconstruction_reseed.ts (reversedEditBaseSeed)) and at the beacon-stamping site(s) in reconstruction_beacons.ts",
+      "- clampSeedBetweenPreviousAndEdit is applied at reversedEditBaseSeed (reconstructionReseed.ts (reversedEditBaseSeed)) and at the beacon-stamping site(s) in reconstructionBeacons.ts",
       "- The full test suite passes, including the character-locked scenarios S27, S28, and S30"
     ],
     "notInScope": [
@@ -233,11 +233,11 @@
       "- Modifying completeElidedBeacons or completeTruncatedBeacon's own retiming logic — explicitly called out as load-bearing and off-limits",
       "- Any Layer 1 view work under spec S18 (tasks #230-#239), which this task is explicitly deferred behind"
     ],
-    "description": "Task-224 follow-up (2026-07-25): task 224 fixed the non-monotonic ladder by giving backup-sourced seeds a two-sided placement window via clampSeedBetweenPreviousAndEdit (jfred/src/reconstruction_sidecar.ts), but wired it into ONE proven site — seedStaleEditBases in jfred/src/reconstruction_reseed.ts. Two sibling stampers apply the identical `timestamp: <backupTime>` pattern and therefore share the defect CLASS: backupAfterWriteFor (reconstruction_sidecar.ts (backupAfterWriteFor), used by reversedEditBaseSeed at reconstruction_reseed.ts (reversedEditBaseSeed)) and backupWritesFor (reconstruction_sidecar.ts (backupWritesFor), used at reconstruction_beacons.ts (elidedBeaconSeed) and via latestBackupWriteFor at reconstruction_beacons.ts (completeTruncatedBeacon)). They were deliberately NOT changed: completeElidedBeacons and completeTruncatedBeacon are load-bearing for many character-locked scenarios (S27, S28, S30 among others) and already carry their own retiming logic — completeElidedBeacons re-times the BEACON backward when its seed precedes it — so extending the clamp without a reproducer risks breaking locked ground truths to fix a defect nobody has observed. Step 1: write a scenario under scenarios/ that shows one of these two stampers emitting an out-of-order seed. If no such scenario can be constructed, close this task with that finding and change nothing. Step 2: only with a failing scenario in hand, reuse the existing clamp at both sites and run the full suite.",
+    "description": "Task-224 follow-up (2026-07-25): task 224 fixed the non-monotonic ladder by giving backup-sourced seeds a two-sided placement window via clampSeedBetweenPreviousAndEdit (jfred/src/reconstructionSidecar.ts), but wired it into ONE proven site — seedStaleEditBases in jfred/src/reconstructionReseed.ts. Two sibling stampers apply the identical `timestamp: <backupTime>` pattern and therefore share the defect CLASS: backupAfterWriteFor (reconstructionSidecar.ts (backupAfterWriteFor), used by reversedEditBaseSeed at reconstructionReseed.ts (reversedEditBaseSeed)) and backupWritesFor (reconstructionSidecar.ts (backupWritesFor), used at reconstructionBeacons.ts (elidedBeaconSeed) and via latestBackupWriteFor at reconstructionBeacons.ts (completeTruncatedBeacon)). They were deliberately NOT changed: completeElidedBeacons and completeTruncatedBeacon are load-bearing for many character-locked scenarios (S27, S28, S30 among others) and already carry their own retiming logic — completeElidedBeacons re-times the BEACON backward when its seed precedes it — so extending the clamp without a reproducer risks breaking locked ground truths to fix a defect nobody has observed. Step 1: write a scenario under scenarios/ that shows one of these two stampers emitting an out-of-order seed. If no such scenario can be constructed, close this task with that finding and change nothing. Step 2: only with a failing scenario in hand, reuse the existing clamp at both sites and run the full suite.",
     "modifiableFiles": [
-      "jfred/src/reconstruction_sidecar.ts",
-      "jfred/src/reconstruction_reseed.ts",
-      "jfred/src/reconstruction_beacons.ts",
+      "jfred/src/reconstructionSidecar.ts",
+      "jfred/src/reconstructionReseed.ts",
+      "jfred/src/reconstructionBeacons.ts",
       "jfred/tests/reconstruction_beacons_clamp.test.ts"
     ],
     "readOnlyFiles": [
@@ -258,22 +258,22 @@
       "- Shift-clicking two nodes on different bubbles paints a diff wash and narrows the File Nav to only the files covered by the wash range",
       "- A plain click afterward clears the wash and the File Nav returns to its full unfiltered file list",
       "- Nav selection, the stage filter, and 'Show Only Selected' are never triggered by the wash (grep confirms no new references to folderTargets/onlySelectedIsOn/addToFileNavSelection outside the touched files)",
-      "- `npm test` in jfred/ passes, including new tests in layer1-diff-wash.test.ts, layer1-filenav.test.ts, and layer1-drawer.test.ts",
+      "- `npm test` in jfred/ passes, including new tests in layer1DiffWash.test.ts, layer1Filenav.test.ts, and layer1Drawer.test.ts",
       "- Typecheck of the jfred/ package passes"
     ],
     "notInScope": [
       "- Rewriting the File Nav selection state (clearFileNavSelection/addToFileNavSelection) — the user ruled this design out in favor of a pure view filter",
       "- Including deleted (git orphan) files in wash coverage — deliberately excluded, matching the precedent already set by tasks 333 and 336"
     ],
-    "description": "User request 2026-07-30: When a Diff wash is active, consider filtering the File Nav to only show the files covered by the wash. This behavior is different from 'Show Selected Only', though it could be implemented as: if diff wash becomes active: clearFileNavSelection(); for (file in fileNav.fileList) { if wash overlaps file.bubble: addToFileNavSelection(file); }. 'Covered by the wash' = the file has at least one node whose instant falls inside [baseInstant, targetInstant] — decide instants from the DRAWN view (jfred/webapp/layer1-diff-wash.ts owns the range; resolveRangeStepIndexes is the same inside-the-range test), never pixel overlap. Decided 2026-09-08: wash-driven selection only highlights rows and never triggers the File Nav filter chain. Background: the sketch rewrites the nav SELECTION, and per task 326 selection changes feed the stage filter and auto-arm 'Show Only Selected' (jfred/webapp/layer1-page.ts nav callback), which would re-layout the stage and re-place the wash the user just drew — Relevant files: jfred/webapp/layer1-filenav.ts, jfred/webapp/views/sidebar.ts (selection state), jfred/webapp/layer1-drawer-multi.ts (extendDiffSelection), jfred/webapp/layer1-page.ts.",
+    "description": "User request 2026-07-30: When a Diff wash is active, consider filtering the File Nav to only show the files covered by the wash. This behavior is different from 'Show Selected Only', though it could be implemented as: if diff wash becomes active: clearFileNavSelection(); for (file in fileNav.fileList) { if wash overlaps file.bubble: addToFileNavSelection(file); }. 'Covered by the wash' = the file has at least one node whose instant falls inside [baseInstant, targetInstant] — decide instants from the DRAWN view (jfred/webapp/layer1-diff-wash.ts owns the range; resolveRangeStepIndexes is the same inside-the-range test), never pixel overlap. Decided 2026-09-08: wash-driven selection only highlights rows and never triggers the File Nav filter chain. Background: the sketch rewrites the nav SELECTION, and per task 326 selection changes feed the stage filter and auto-arm 'Show Only Selected' (jfred/webapp/layer1Page.ts nav callback), which would re-layout the stage and re-place the wash the user just drew — Relevant files: jfred/webapp/layer1-filenav.ts, jfred/webapp/views/sidebar.ts (selection state), jfred/webapp/layer1-drawer-multi.ts (extendDiffSelection), jfred/webapp/layer1Page.ts.",
     "modifiableFiles": [
       "jfred/webapp/layer1-diff-wash.ts",
       "jfred/webapp/layer1-filenav.ts",
       "jfred/webapp/layer1-drawer-multi.ts",
       "jfred/webapp/layer1-drawer-diff.ts",
       "jfred/webapp/layer1-styles.css",
-      "jfred/tests/layer1-diff-wash.test.ts",
-      "jfred/tests/layer1-filenav.test.ts"
+      "jfred/tests/layer1DiffWash.test.ts",
+      "jfred/tests/layer1Filenav.test.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -363,7 +363,7 @@
     "modifiableFiles": [
       "jfred/webapp/layer1-filter.ts",
       "jfred/webapp/layer1.html",
-      "jfred/webapp/layer1-page.ts"
+      "jfred/webapp/layer1Page.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -389,8 +389,8 @@
       "- `npm run visual:mockup` and `npm run visual:layer2` still pass unmodified"
     ],
     "notInScope": [
-      "- Migrating mockup.ts/mockup-checks-diff.ts/mockup-checks-nav.ts off --fixture synthetic data onto real data; those stay as-is, this task only reuses two small exports from mockup-checks-diff.ts",
-      "- Task 329's cross-bubble multi-file diff wash gesture (layer1-drawer-multi.ts); this task covers only the single-bubble shift-click pair"
+      "- Migrating mockup.ts/mockup-checks-diff.ts/mockup-checks-nav.ts off --fixture synthetic data onto real data; those stay as-is, this task only reuses two small exports from mockupChecksDiff.ts",
+      "- Task 329's cross-bubble multi-file diff wash gesture (layer1DrawerMulti.ts); this task covers only the single-bubble shift-click pair"
     ],
     "description": "Build better verification approaches against the real jfred repo conversations to ensure that the webapp features perform and function as expected. i.e. specific moves by the user that are repeatable programmatically and produce specific rendered content or component state in the various parts of the webapp GUI. Starting point: extend jfred scripts/visual/ (npm run visual, cold-start CDP harness) from whole-render geometry checks to scripted interaction scenarios (click/shift-click/filter/etc.) with assertions on the resulting rendered content and component state, driven by real session JSONLs from the jfred repo.",
     "modifiableFiles": [
@@ -414,25 +414,25 @@
       "- Clicking a [3]-or-higher layer control triggers a session-scoped second fetch with a 'reconstructing branches' progress stage; nothing branch-related runs on page load",
       "- A rewound branch renders as dimmed nodes (opacity .38) plus a dashed elbow connector, with no new rewind node kind added",
       "- Ordinary parallel tool calls never render as fake abandoned branches (addParallelToolCallSiblings is honored on the branch-discovery path)",
-      "- npm run typecheck and npm test pass, including the new `branches?` wire field, per-node branch-role flag, and lane-aware groupTiedLadderNodes extension (in layer1-nodes-with-same-timestamp.ts)"
+      "- npm run typecheck and npm test pass, including the new `branches?` wire field, per-node branch-role flag, and lane-aware groupTiedLadderNodes extension (in layer1NodesWithSameTimestamp.ts)"
     ],
     "notInScope": [
       "- Choosing the lane-rendering variant (per-session columns vs conversation-wide fork tree); that is decided by the L5 mockup, task #379",
       "- Cross-session branch stitching (grafting a forked subagent's branch onto the parent tree before branch discovery runs); that is done in closed task #380",
       "- Writing new branch-comparison or rewind-point logic; this task only composes the existing reconstruction_branch/trunk/fork/fork_graft/engine/worktree functions"
     ],
-    "description": "Recon: plans/340-recon/L5-branches.md. Critical finding: buildLayer1View (jfred/src/viewer_api_layer1.ts) reads JSONL only to place snapshots (jfred/src/layer1_snapshots.ts loadTranscript) and imports none of reconstruction_branch/graph/json (grep-verified zero hits) -- L5 needs a session-scoped second fetch, triggered on-demand, not a change to the initial view build.\n\nEngine must expose: branch discovery is already parse-only and reusable as-is -- ConversationBranch = {tip, rewindPoint, isSurviving} (jfred/src/reconstruction_branch.ts (ConversationBranch)), built via findSurvivingHead -> findWorkingTreeOwner content-signature tiebreak, collectAbandonedHeads + findRewindPoint (jfred/src/reconstruction_trunk.ts (collectAbandonedHeads)), findStructuralRewoundBranches (jfred/src/reconstruction_fork.ts (findStructuralRewoundBranches)). Kept-vs-reverted (byte content, not a heuristic) is a composition that already exists: reconstructBranches(records, reader) (jfred/src/reconstruction_engine.ts (reconstructBranches)) returns surviving FileHistory[] plus per-rewound-branch RewoundBranchHistory with reconstructed revisions; findWorkingTreeOwner (jfred/src/reconstruction_worktree.ts (findWorkingTreeOwner)) decides which content owns the surviving tree by comparing rewind-moment snapshot CONTENT signatures; the branch-agnostic steps core (jfred/src/reconstruction_steps.ts) already models the conv-only-vs-code-rewind disk-survives-a-rewind case. L5's job is to compose these into per-node branch membership, NOT to write new comparison logic and NOT to re-derive rewind points -- MUST call addParallelToolCallSiblings (jfred/src/reconstruction_trunk_absorb.ts (addParallelToolCallSiblings)) via the existing branch-discovery path so ordinary parallel tool calls never render as fake abandoned branches.\n\nPer plans/340-recon/DECISIONS.md: nothing branch-related runs on page load. Clicking a [3]-or-higher layer button/checkbox runs the normal page-load stages, then a ruler-resolving stage, then a stage labelled 'reconstructing branches' in the progress strip. There is NO rewind node -- a rewind renders as dimmed nodes (opacity .38, per mvp-app-mockup.html layer 8 precedent) plus a dashed elbow connector; do not add a rewind node kind. New wire field branches? on WirePairOf plus an per-node field built on the existing BranchRole enum (jfred/src/structures/vocabulary_views.ts, surviving|rewound, already used by jfred/src/reconstruction_graph.ts) (the old app's isOrphaned, reconstruction_json.ts (ConversationMessage.isOrphaned) / reconstruction_tool_calls.ts, is the closest existing precedent for the flag shape, though it lives in the classic pipeline). One ruler for the whole project -- forked lanes share the trunk's ticks, no local sub-axis.\n\nWebapp consumes, never re-derives: the chosen lane-rendering variant from the L5 mockup (a separate task, per handoff step 1) -- port lane-run boundary logic (fork/end/rejoin) from the old app's flat-row computeGraphLaneRuns (webapp/views/timeline-sessions.ts (computeGraphLaneRuns)) / checkNodeIsAbandonedBranchTip (:79-89) re-derived for a bubble's vertical ladder, not copied verbatim. Bubbles widen to fit more than two lanes rather than stacking or hiding. The client never classifies a branch tip, never computes rewind points, and never decides kept-vs-reverted itself.\n\nGATE, corrected per spec S25 (`specs/from-scratch-SPEC.md (§S25. Layer 5 — branches in bubbles (task #340 L5))`, written 2026-08-01, superseding this task's pre-S25 framing): blocked on the L5 visual mockup (#379) landing. The cross-session branch-stitching task (#380) is DONE: findConversationBranches (jfred/src/reconstruction_branch.ts) now also returns one rewound branch per grafted forked subagent via findForkedSubagentBranches (jfred/src/reconstruction_fork_graft.ts). #357 predates the forked-track and lane-scope decisions in S25 and needs a re-read against it before being picked up — in particular, per-node branch membership is a NEW field (not `Verdict`, which is dropped before `FileEvent`s exist), and `groupTiedLadderNodes` (`jfred/webapp/layer1-nodes-with-same-timestamp.ts`) needs a lane-aware extension since tie groups may now span a trunk lane and a forked lane at the same instant.\n\nDepends on: #379 (L5 branch-rendering mockup) closed.",
+    "description": "Recon: plans/340-recon/L5-branches.md. Critical finding: buildLayer1View (jfred/src/viewerApiLayer1.ts) reads JSONL only to place snapshots (jfred/src/layer1Snapshots.ts loadTranscript) and imports none of reconstruction_branch/graph/json (grep-verified zero hits) -- L5 needs a session-scoped second fetch, triggered on-demand, not a change to the initial view build.\n\nEngine must expose: branch discovery is already parse-only and reusable as-is -- ConversationBranch = {tip, rewindPoint, isSurviving} (jfred/src/reconstructionBranch.ts (ConversationBranch)), built via findSurvivingHead -> findWorkingTreeOwner content-signature tiebreak, collectAbandonedHeads + findRewindPoint (jfred/src/reconstructionTrunk.ts (collectAbandonedHeads)), findStructuralRewoundBranches (jfred/src/reconstructionFork.ts (findStructuralRewoundBranches)). Kept-vs-reverted (byte content, not a heuristic) is a composition that already exists: reconstructBranches(records, reader) (jfred/src/reconstructionEngine.ts (reconstructBranches)) returns surviving FileHistory[] plus per-rewound-branch RewoundBranchHistory with reconstructed revisions; findWorkingTreeOwner (jfred/src/reconstructionWorktree.ts (findWorkingTreeOwner)) decides which content owns the surviving tree by comparing rewind-moment snapshot CONTENT signatures; the branch-agnostic steps core (jfred/src/reconstructionSteps.ts) already models the conv-only-vs-code-rewind disk-survives-a-rewind case. L5's job is to compose these into per-node branch membership, NOT to write new comparison logic and NOT to re-derive rewind points -- MUST call addParallelToolCallSiblings (jfred/src/reconstructionTrunkAbsorb.ts (addParallelToolCallSiblings)) via the existing branch-discovery path so ordinary parallel tool calls never render as fake abandoned branches.\n\nPer plans/340-recon/DECISIONS.md: nothing branch-related runs on page load. Clicking a [3]-or-higher layer button/checkbox runs the normal page-load stages, then a ruler-resolving stage, then a stage labelled 'reconstructing branches' in the progress strip. There is NO rewind node -- a rewind renders as dimmed nodes (opacity .38, per mvp-app-mockup.html layer 8 precedent) plus a dashed elbow connector; do not add a rewind node kind. New wire field branches? on WirePairOf plus an per-node field built on the existing BranchRole enum (jfred/src/structures/vocabularyViews.ts, surviving|rewound, already used by jfred/src/reconstructionGraph.ts) (the old app's isOrphaned, reconstructionJson.ts (ConversationMessage.isOrphaned) / reconstructionToolCalls.ts, is the closest existing precedent for the flag shape, though it lives in the classic pipeline). One ruler for the whole project -- forked lanes share the trunk's ticks, no local sub-axis.\n\nWebapp consumes, never re-derives: the chosen lane-rendering variant from the L5 mockup (a separate task, per handoff step 1) -- port lane-run boundary logic (fork/end/rejoin) from the old app's flat-row computeGraphLaneRuns (webapp/views/timeline-sessions.ts (computeGraphLaneRuns)) / checkNodeIsAbandonedBranchTip (:79-89) re-derived for a bubble's vertical ladder, not copied verbatim. Bubbles widen to fit more than two lanes rather than stacking or hiding. The client never classifies a branch tip, never computes rewind points, and never decides kept-vs-reverted itself.\n\nGATE, corrected per spec S25 (`specs/from-scratch-SPEC.md (§S25. Layer 5 — branches in bubbles (task #340 L5))`, written 2026-08-01, superseding this task's pre-S25 framing): blocked on the L5 visual mockup (#379) landing. The cross-session branch-stitching task (#380) is DONE: findConversationBranches (jfred/src/reconstructionBranch.ts) now also returns one rewound branch per grafted forked subagent via findForkedSubagentBranches (jfred/src/reconstructionForkGraft.ts). #357 predates the forked-track and lane-scope decisions in S25 and needs a re-read against it before being picked up — in particular, per-node branch membership is a NEW field (not `Verdict`, which is dropped before `FileEvent`s exist), and `groupTiedLadderNodes` (`jfred/webapp/layer1-nodes-with-same-timestamp.ts`) needs a lane-aware extension since tie groups may now span a trunk lane and a forked lane at the same instant.\n\nDepends on: #379 (L5 branch-rendering mockup) closed.",
     "modifiableFiles": [
-      "jfred/webapp/layer1-wire.ts",
-      "jfred/tests/layer1-wire.test.ts",
-      "jfred/src/viewer_server_layer1_routes.ts",
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/webapp/layer1Wire.ts",
+      "jfred/tests/layer1Wire.test.ts",
+      "jfred/src/viewerServerLayer1Routes.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-drawer.ts",
       "jfred/webapp/layer1-styles.css",
       "jfred/webapp/layer1-nodes-with-same-timestamp.ts",
-      "jfred/tests/layer1-nodes-with-same-timestamp.test.ts",
-      "jfred/src/viewer_api_layer1_branches.ts",
-      "jfred/tests/viewer_api_layer1_branches.test.ts"
+      "jfred/tests/layer1NodesWithSameTimestamp.test.ts",
+      "jfred/src/viewerApiLayer1Branches.ts",
+      "jfred/tests/viewerApiLayer1Branches.test.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -451,8 +451,8 @@
       "plans/handoff-develop-20260730-1820.md"
     ],
     "createsFiles": [
-      "jfred/src/viewer_api_layer1_branches.ts",
-      "jfred/tests/viewer_api_layer1_branches.test.ts"
+      "jfred/src/viewerApiLayer1Branches.ts",
+      "jfred/tests/viewerApiLayer1Branches.test.ts"
     ]
   },
   {
@@ -470,23 +470,23 @@
       "- The shared WireConfidence type is done in closed task #376; this task consumes it",
       "- Per-request consent gating beyond calling isImpureExecutionAllowed() as it exists today is not built here"
     ],
-    "description": "Recon: plans/340-recon/L6-script-results.md. This is the layer that actually spawns the sandbox; L4 only locates runs.\n\nEngine must compute/expose: reuse executeRunOnce(run, records, reader, seedContent?) -> RunExecution{pre, post|undefined} (jfred/src/reconstruction_script_runs.ts (executeRunOnce)) and runScriptAgainstState (jfred/src/reconstruction_script_sandbox.ts (runScriptAgainstState), python3 only, execSync __script__.py, 5000ms timeout, cwd remapped into a temp dir so scripts can't escape). Wire is_error into executeRunOnce (~10-15 lines per the recon's cost re-check -- ScriptRun already carries toolUseId and records is already passed in; the toolUseId -> tool_result lookup idiom already exists twice: indexToolResultsByToolUseId, jfred/src/reconstruction_git_operations.ts (indexToolResultsByToolUseId), and collectRenameCandidatesFromToolResult, jfred/src/reconstruction_script_renames.ts (collectRenameCandidatesFromToolResult)) so an 'original-failed' run (the log's own is_error:true) is told apart from a 'replay failed' or 'not replayed' run -- three of the seven confidence states. Extend getPostExecutionBeacon (jfred/src/reconstruction_script_stage.ts (getPostExecutionBeacon), currently ONLY the file-history backup timeline via backupSeedWriteFor) to the ONE unified beacon definition settled in DECISIONS.md -- file-history backup, full-file Read echo, Bash(cat FILE) result, git commit, or snapshot, nearest AFTER the run -- so L6 never verifies against a different definition of 'beacon' than L3 does. A read-only script event yields beacon-level data itself (full contents reported) -- render it as a beacon, not an absent/empty node. A mismatch between replay output and the expected beacon becomes its own 'mismatch' node kind, not the engine's current silent fallback to keeping the original event unexplained (reconstruction_script_stage.ts, the caller today silently discards a verification failure). Add the live-working-tree read as a genuinely first-ever capability (process.cwd() appears nowhere in jfred/src/ today) used ONLY to CONFIRM a beaconless script-created file (the beaconless path lives in jfred/src/reconstruction_script_beaconless.ts (beaconlessScriptExecutions)) -- a match promotes to verified, a mismatch or missing file changes nothing and shows no marker, because a difference is not evidence the file wasn't touched since.\n\nExecution scope and ordering (both settled, not open): only nodes in the rendered viewport execute, and only once per node, ever -- an off-screen node scrolled into view later is already done if its run already fired. Runs execute strictly in timeline order (no concurrency to design; each run depends on file state reconstructed by earlier points). Persistence reuses the existing sandbox memo disk file (configureSandboxMemoPersistence / flushSandboxMemoToDisk, reconstruction_script_sandbox.ts (configureSandboxMemoPersistence / flushSandboxMemoToDisk), SHA-256(script+cwd+sorted pre-state) key, batched every 64 spawns) plus a new button in the GUI top-row header that clears the memo and forces every layer to recompute from scratch. Today only the server boot flag --resetSandboxMemo clears the memo (resetSandboxMemoOnDisk, reconstruction_script_sandbox.ts, called from jfred/src/viewer_server.ts); the button is its runtime equivalent. Consent reuses isImpureExecutionAllowed() (jfred/src/reconstruction_exec_gate.ts) as-is -- its own comment already flags per-request gating as a documented extension point, which this task exercises for the first time via an HTTP-triggered replay.\n\nNew route: run/node id -> executeRunOnce + stage match check -> streamNdjsonBuild progress framing (jfred/src/viewer_api_layer1_route.ts (streamNdjsonBuild), the existing ?progress=1 NDJSON precedent) -- 'scoped single-file GET with streamed progress' is a new composition of two existing pieces, not new machinery. New WireScriptResultOf wire type + node classes for verified/mismatch/original-failed/etc. The confidence type is WireConfidence in jfred/webapp/layer1-wire.ts (landed by closed task #376); it holds only verified/derived/reseeded today, so this task adds the states L6 emits (mismatch, original-failed).\n\nWebapp consumes, never re-derives: a genuinely new interaction -- the Layer 1/2 switcher (wireLayerToggle, jfred/webapp/layer1-layer-toggle.ts) was retired and commented out by task #352, and the header now holds a layer-3 button (#layer-3) and the show row (jfred/webapp/layer1-show-row.ts, task #360); neither runs the sandbox. L6 computing on demand, with progress, has no precedent and must fire from the global load bar plus the L6 execution console mockup UI (separate task). The client never spawns the sandbox itself, never compares replay output to a beacon itself, and never reads the live working tree itself.\n\nGATE, per spec S26 (`specs/from-scratch-SPEC.md (§S26. Layer 6 — script execution results (task #340 L6))`, written 2026-08-01, scope narrowed to real-execution-only since the visual mockup is a separate item): the L6 node-states/mismatch mockup (#381) and the console popup mockup (#347) are both closed, so nothing blocks this task. Real-execution behaviour follows S26 as written; no further spec pass is required (user decision 2026-09-08). The L4 dependency is satisfied: `WireScriptRunOf`/`scriptRuns?` already exist on the wire, landed by closed task #356.\n\nDepends on: nothing open (#381 and #356 are closed).",
+    "description": "Recon: plans/340-recon/L6-script-results.md. This is the layer that actually spawns the sandbox; L4 only locates runs.\n\nEngine must compute/expose: reuse executeRunOnce(run, records, reader, seedContent?) -> RunExecution{pre, post|undefined} (jfred/src/reconstructionScriptRuns.ts (executeRunOnce)) and runScriptAgainstState (jfred/src/reconstructionScriptSandbox.ts (runScriptAgainstState), python3 only, execSync __script__.py, 5000ms timeout, cwd remapped into a temp dir so scripts can't escape). Wire is_error into executeRunOnce (~10-15 lines per the recon's cost re-check -- ScriptRun already carries toolUseId and records is already passed in; the toolUseId -> tool_result lookup idiom already exists twice: indexToolResultsByToolUseId, jfred/src/reconstructionGitOperations.ts (indexToolResultsByToolUseId), and collectRenameCandidatesFromToolResult, jfred/src/reconstructionScriptRenames.ts (collectRenameCandidatesFromToolResult)) so an 'original-failed' run (the log's own is_error:true) is told apart from a 'replay failed' or 'not replayed' run -- three of the seven confidence states. Extend getPostExecutionBeacon (jfred/src/reconstructionScriptStage.ts (getPostExecutionBeacon), currently ONLY the file-history backup timeline via backupSeedWriteFor) to the ONE unified beacon definition settled in DECISIONS.md -- file-history backup, full-file Read echo, Bash(cat FILE) result, git commit, or snapshot, nearest AFTER the run -- so L6 never verifies against a different definition of 'beacon' than L3 does. A read-only script event yields beacon-level data itself (full contents reported) -- render it as a beacon, not an absent/empty node. A mismatch between replay output and the expected beacon becomes its own 'mismatch' node kind, not the engine's current silent fallback to keeping the original event unexplained (reconstructionScriptStage.ts, the caller today silently discards a verification failure). Add the live-working-tree read as a genuinely first-ever capability (process.cwd() appears nowhere in jfred/src/ today) used ONLY to CONFIRM a beaconless script-created file (the beaconless path lives in jfred/src/reconstructionScriptBeaconless.ts (beaconlessScriptExecutions)) -- a match promotes to verified, a mismatch or missing file changes nothing and shows no marker, because a difference is not evidence the file wasn't touched since.\n\nExecution scope and ordering (both settled, not open): only nodes in the rendered viewport execute, and only once per node, ever -- an off-screen node scrolled into view later is already done if its run already fired. Runs execute strictly in timeline order (no concurrency to design; each run depends on file state reconstructed by earlier points). Persistence reuses the existing sandbox memo disk file (configureSandboxMemoPersistence / flushSandboxMemoToDisk, reconstructionScriptSandbox.ts (configureSandboxMemoPersistence / flushSandboxMemoToDisk), SHA-256(script+cwd+sorted pre-state) key, batched every 64 spawns) plus a new button in the GUI top-row header that clears the memo and forces every layer to recompute from scratch. Today only the server boot flag --resetSandboxMemo clears the memo (resetSandboxMemoOnDisk, reconstructionScriptSandbox.ts, called from jfred/src/viewerServer.ts); the button is its runtime equivalent. Consent reuses isImpureExecutionAllowed() (jfred/src/reconstructionExecGate.ts) as-is -- its own comment already flags per-request gating as a documented extension point, which this task exercises for the first time via an HTTP-triggered replay.\n\nNew route: run/node id -> executeRunOnce + stage match check -> streamNdjsonBuild progress framing (jfred/src/viewerApiLayer1Route.ts (streamNdjsonBuild), the existing ?progress=1 NDJSON precedent) -- 'scoped single-file GET with streamed progress' is a new composition of two existing pieces, not new machinery. New WireScriptResultOf wire type + node classes for verified/mismatch/original-failed/etc. The confidence type is WireConfidence in jfred/webapp/layer1Wire.ts (landed by closed task #376); it holds only verified/derived/reseeded today, so this task adds the states L6 emits (mismatch, original-failed).\n\nWebapp consumes, never re-derives: a genuinely new interaction -- the Layer 1/2 switcher (wireLayerToggle, jfred/webapp/layer1-layer-toggle.ts) was retired and commented out by task #352, and the header now holds a layer-3 button (#layer-3) and the show row (jfred/webapp/layer1-show-row.ts, task #360); neither runs the sandbox. L6 computing on demand, with progress, has no precedent and must fire from the global load bar plus the L6 execution console mockup UI (separate task). The client never spawns the sandbox itself, never compares replay output to a beacon itself, and never reads the live working tree itself.\n\nGATE, per spec S26 (`specs/from-scratch-SPEC.md (§S26. Layer 6 — script execution results (task #340 L6))`, written 2026-08-01, scope narrowed to real-execution-only since the visual mockup is a separate item): the L6 node-states/mismatch mockup (#381) and the console popup mockup (#347) are both closed, so nothing blocks this task. Real-execution behaviour follows S26 as written; no further spec pass is required (user decision 2026-09-08). The L4 dependency is satisfied: `WireScriptRunOf`/`scriptRuns?` already exist on the wire, landed by closed task #356.\n\nDepends on: nothing open (#381 and #356 are closed).",
     "modifiableFiles": [
-      "jfred/src/reconstruction_script_runs.ts",
-      "jfred/tests/reconstruction_script_runs.test.ts",
-      "jfred/src/reconstruction_script_stage.ts",
-      "jfred/tests/reconstruction_script_stage.test.ts",
-      "jfred/src/reconstruction_script_beaconless.ts",
-      "jfred/tests/reconstruction_script_beaconless.test.ts",
+      "jfred/src/reconstructionScriptRuns.ts",
+      "jfred/tests/reconstructionScriptRuns.test.ts",
+      "jfred/src/reconstructionScriptStage.ts",
+      "jfred/tests/reconstructionScriptStage.test.ts",
+      "jfred/src/reconstructionScriptBeaconless.ts",
+      "jfred/tests/reconstructionScriptBeaconless.test.ts",
       "jfred/src/structures/vocabulary.ts",
       "jfred/tests/vocabulary.test.ts",
-      "jfred/webapp/layer1-wire.ts",
-      "jfred/tests/layer1-wire.test.ts",
-      "jfred/src/viewer_server_layer1_routes.ts",
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/webapp/layer1Wire.ts",
+      "jfred/tests/layer1Wire.test.ts",
+      "jfred/src/viewerServerLayer1Routes.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-drawer.ts",
       "jfred/webapp/layer1.html",
-      "jfred/webapp/layer1-page.ts",
+      "jfred/webapp/layer1Page.ts",
       "jfred/src/viewer_api_layer1_replay.ts",
       "jfred/tests/viewer_api_layer1_replay.test.ts"
     ],
@@ -520,30 +520,30 @@
       "- Re-opening the classic-vs-layered engine data-source choice for L7 — settled, out of scope",
       "- Wiring the presumed-user-edit promotion mechanism into every layer's call sites — this task adds the shared mechanism plus L7's own wiring only; broader cross-layer adoption is future work"
     ],
-    "description": "Recon: plans/340-recon/L7-remaining-node-types.md. Architecture note: L7 draws from the CLASSIC engine (reconstruction_*.ts, the one that already feeds the row-based old viewer), not the layered engine -- this was the settled cross-cutting data-source question, not a choice this task re-opens.\n\nEngine must expose: every parsed RecordType (jfred/src/structures/vocabulary.ts (RecordType) + parse/recordKeys.ts -- user, assistant, system, attachment with its 15 AttachmentPayloadType kinds, fileHistorySnapshot, fileHistoryDelta, lastPrompt, mode, permissionMode, bridgeSession, aiTitle, customTitle, agentName, queueOperation, forkContextRef) gets a node. The engine must supply an ignorable classification per record so the '[check] hide ignored nodes' filter (on by default at load) can hide session/meta rows without deleting them. Tool call and tool result become TWO nodes, not the classic engine's current one collapsed node (TimelineNode union, webapp/views/timeline-types.ts (TimelineNode), tool-call carries scriptRun today) -- visually bracketed by a dashed connector on the webapp side, joined by shared identity on the engine side. Any layer able to resolve a presumedUserEdit gap node (listGapsBeforeVerifiedNode, jfred/src/layered_end_state.ts (listGapsBeforeVerifiedNode); node class PresumedUserEditNode in jfred/src/layered_types.ts, kind LayeredNodeKind.presumedUserEdit in jfred/src/structures/vocabulary_views.ts) -- because no nodes sit between it and its surrounding beacons -- promotes it to verified; this is a cross-layer engine rule, not L7-exclusive, and today NOTHING promotes or demotes a presumption node, so the promotion logic itself is new. Stampless records (an EnvelopeBase.timestamp is optional by design, ~124k+ records, ~18% of the real corpus, concentrated in last-prompt/permission-mode/custom-title/agent-name/bridge-session/mode/file-history-snapshot/ai-title/worktree-state/relocated/fork-context-ref) take the PREVIOUS stamped record's timestamp -- converge the three existing conflicting behaviors onto this one rule: drop (jfred/src/viewer_api_layer1_sessions.ts (measureSessionWindow)), sort-first via empty-string default (webapp/views/timeline-line-nodes.ts, webapp/views/reconstruction-coverage.ts (findGapInsertionIndex)), sort-last (jfred/src/viewer_api_records.ts (findFirstTimestamp)). Unknown record types render as a [?] catch-all node rather than throwing (today parseRecord throws UnknownRecordTypeError in jfred/src/parse/parseRecord.ts) -- worktree-state (124 real occurrences) and relocated (87) are ALREADY in the real logs and absent from the RecordType enum, this is not hypothetical. There is NO code-rewind node and no code-vs-conv-only inference -- confirmed against the real s7-minimal-code-restore JSONL: zero edited_text_file attachments, file-history-snapshot versions just increment, the only trace is a shared parentUuid identical to an ordinary conversation-only rewind; do not build inference logic here, this mirrors L5's 'no rewind node' decision exactly.\n\nWebapp consumes, never re-derives: user prompts and agent responses (and the ~54k non-file metadata rows) get a NEW session-level annotation track on the shared ruler rather than being duplicated onto every touched file's bubble -- layer 1 has zero non-file-scoped lane today (every content-bearing widget is per-file via buildStagePairs/buildOrphanBucket, layer1-widgets.ts (buildOrphanBucket),95; the only session-level element is the 7px renderSessionRanges bar, layer1-ranges.ts (renderSessionRanges)) so this track needs its own windowing before it can render ~54k+ rows at all -- genuinely new UI, no reuse precedent exists in the recon. The client never decides a record is ignorable itself, never infers a rewind kind itself, and never invents a stampless-record timestamp itself.\n\nGATE, corrected: S22 is written (`specs/from-scratch-SPEC.md (§S22. Layer 7 — remaining node types (task #340 L7))`). This task is blocked on the L7 visual mockup (#382) closing, per the 2026-08-01 visual-first decision.\n\nDepends on: #382 closed; the annotation-track windowing approach should be settled in that spec item before implementation starts.",
+    "description": "Recon: plans/340-recon/L7-remaining-node-types.md. Architecture note: L7 draws from the CLASSIC engine (reconstruction_*.ts, the one that already feeds the row-based old viewer), not the layered engine -- this was the settled cross-cutting data-source question, not a choice this task re-opens.\n\nEngine must expose: every parsed RecordType (jfred/src/structures/vocabulary.ts (RecordType) + parse/recordKeys.ts -- user, assistant, system, attachment with its 15 AttachmentPayloadType kinds, fileHistorySnapshot, fileHistoryDelta, lastPrompt, mode, permissionMode, bridgeSession, aiTitle, customTitle, agentName, queueOperation, forkContextRef) gets a node. The engine must supply an ignorable classification per record so the '[check] hide ignored nodes' filter (on by default at load) can hide session/meta rows without deleting them. Tool call and tool result become TWO nodes, not the classic engine's current one collapsed node (TimelineNode union, webapp/views/timeline-types.ts (TimelineNode), tool-call carries scriptRun today) -- visually bracketed by a dashed connector on the webapp side, joined by shared identity on the engine side. Any layer able to resolve a presumedUserEdit gap node (listGapsBeforeVerifiedNode, jfred/src/layeredEndState.ts (listGapsBeforeVerifiedNode); node class PresumedUserEditNode in jfred/src/layeredTypes.ts, kind LayeredNodeKind.presumedUserEdit in jfred/src/structures/vocabularyViews.ts) -- because no nodes sit between it and its surrounding beacons -- promotes it to verified; this is a cross-layer engine rule, not L7-exclusive, and today NOTHING promotes or demotes a presumption node, so the promotion logic itself is new. Stampless records (an EnvelopeBase.timestamp is optional by design, ~124k+ records, ~18% of the real corpus, concentrated in last-prompt/permission-mode/custom-title/agent-name/bridge-session/mode/file-history-snapshot/ai-title/worktree-state/relocated/fork-context-ref) take the PREVIOUS stamped record's timestamp -- converge the three existing conflicting behaviors onto this one rule: drop (jfred/src/viewerApiLayer1Sessions.ts (measureSessionWindow)), sort-first via empty-string default (webapp/views/timeline-line-nodes.ts, webapp/views/reconstruction-coverage.ts (findGapInsertionIndex)), sort-last (jfred/src/viewerApiRecords.ts (findFirstTimestamp)). Unknown record types render as a [?] catch-all node rather than throwing (today parseRecord throws UnknownRecordTypeError in jfred/src/parse/parseRecord.ts) -- worktree-state (124 real occurrences) and relocated (87) are ALREADY in the real logs and absent from the RecordType enum, this is not hypothetical. There is NO code-rewind node and no code-vs-conv-only inference -- confirmed against the real s7-minimal-code-restore JSONL: zero edited_text_file attachments, file-history-snapshot versions just increment, the only trace is a shared parentUuid identical to an ordinary conversation-only rewind; do not build inference logic here, this mirrors L5's 'no rewind node' decision exactly.\n\nWebapp consumes, never re-derives: user prompts and agent responses (and the ~54k non-file metadata rows) get a NEW session-level annotation track on the shared ruler rather than being duplicated onto every touched file's bubble -- layer 1 has zero non-file-scoped lane today (every content-bearing widget is per-file via buildStagePairs/buildOrphanBucket, layer1Widgets.ts (buildOrphanBucket),95; the only session-level element is the 7px renderSessionRanges bar, layer1Ranges.ts (renderSessionRanges)) so this track needs its own windowing before it can render ~54k+ rows at all -- genuinely new UI, no reuse precedent exists in the recon. The client never decides a record is ignorable itself, never infers a rewind kind itself, and never invents a stampless-record timestamp itself.\n\nGATE, corrected: S22 is written (`specs/from-scratch-SPEC.md (§S22. Layer 7 — remaining node types (task #340 L7))`). This task is blocked on the L7 visual mockup (#382) closing, per the 2026-08-01 visual-first decision.\n\nDepends on: #382 closed; the annotation-track windowing approach should be settled in that spec item before implementation starts.",
     "modifiableFiles": [
       "jfred/src/structures/vocabulary.ts",
       "jfred/tests/vocabulary.test.ts",
-      "jfred/src/structures/vocabulary_views.ts",
-      "jfred/tests/vocabulary_views.test.ts",
+      "jfred/src/structures/vocabularyViews.ts",
+      "jfred/tests/vocabularyViews.test.ts",
       "jfred/src/parse/recordKeys.ts",
       "jfred/tests/recordKeys.test.ts",
-      "jfred/webapp/views/timeline-types.ts",
-      "jfred/src/layered_types.ts",
-      "jfred/tests/layered_types.test.ts",
-      "jfred/src/layered_end_state.ts",
-      "jfred/tests/layered_end_state.test.ts",
-      "jfred/src/viewer_api_layer1_sessions.ts",
-      "jfred/tests/viewer_api_layer1_sessions.test.ts",
-      "jfred/webapp/views/timeline-line-nodes.ts",
-      "jfred/tests/timeline-line-nodes.test.ts",
-      "jfred/webapp/views/reconstruction-coverage.ts",
-      "jfred/tests/reconstruction-coverage.test.ts",
-      "jfred/src/viewer_api_records.ts",
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/webapp/views/timelineTypes.ts",
+      "jfred/src/layeredTypes.ts",
+      "jfred/tests/layeredTypes.test.ts",
+      "jfred/src/layeredEndState.ts",
+      "jfred/tests/layeredEndState.test.ts",
+      "jfred/src/viewerApiLayer1Sessions.ts",
+      "jfred/tests/viewerApiLayer1Sessions.test.ts",
+      "jfred/webapp/views/timelineLineNodes.ts",
+      "jfred/tests/timelineLineNodes.test.ts",
+      "jfred/webapp/views/reconstructionCoverage.ts",
+      "jfred/tests/reconstructionCoverage.test.ts",
+      "jfred/src/viewerApiRecords.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-styles.css",
       "jfred/webapp/layer1.html",
-      "jfred/webapp/layer1-page.ts",
+      "jfred/webapp/layer1Page.ts",
       "jfred/webapp/layer1-annotations.ts"
     ],
     "readOnlyFiles": [
@@ -574,26 +574,26 @@
       "- A new server route applies a segment's concatenated diff and creates a real git commit on a lazily-created jfred branch, with author date set to the mark's instant",
       "- The jfred branch is forked from the ruler-base marker's commit, is append-only (no amend/reset/force-push), and is filtered out of the repo branch picker in buildLayer1RefsView",
       "- The ruler supports a drag-to-mark gesture and a new render strip shows jfred-branch commits beside the ruler, verified via CDP with real data",
-      "- jfred/docs/ui-component-glossary.md gains the missing Branch picker row, and the full jfred test suite plus typecheck pass, including layer1-diff-wash.test.ts unmodified"
+      "- jfred/docs/ui-component-glossary.md gains the missing Branch picker row, and the full jfred test suite plus typecheck pass, including layer1DiffWash.test.ts unmodified"
     ],
     "notInScope": [
-      "- Multi-file patch export UI — v1 ships commit-only; the existing per-file exportPatch download in layer1-diff-pane.ts stays exactly as-is",
+      "- Multi-file patch export UI — v1 ships commit-only; the existing per-file exportPatch download in layer1DiffPane.ts stays exactly as-is",
       "- Marking a stretch out of order or requiring full-coverage marking — model is a growing prefix only; a skipped stretch is absorbed into the next commit's message, never a separate feature",
       "- Rewriting jfred-branch history (amend, reset, force-push) — the branch is immutable and append-only by design; only full branch deletion changes its base"
     ],
-    "description": "Recon: plans/340-recon/L9-ruler-range-export.md. This is the ONLY layer that writes to git -- every existing git call in jfred/src/ today is read-only (grep-verified: zero git commit / git apply / git branch / checkout -b anywhere in src). L9 is not a layer either (adds no node kind); it is a mode you arm.\n\nModel (settled, amends the older S16/S17 partition text): a growing prefix, not a partition. One marked range = one segment = one commit. The first commit's base is the commit chosen by a NEW ruler-base marker; each later commit's base is the current jfred-branch tip. You may stop at any time (no full-coverage requirement) but may NOT start in the middle -- chunks only extend the prefix, and a skipped stretch is absorbed into the NEXT commit with a message noting 'includes N unmarked changes', never omitted.\n\nEngine must build: (1) generalize resolveRangeStepIndexes (jfred/webapp/layer1-diff-wash.ts (resolveRangeStepIndexes), today hard-coded to exactly 2 instants) to n cuts, each snapping PER FILE at-or-before to that file's nearest VERIFIED state -- unverified refused, never pulls future content backward, and v1 restricts markers to beacon nodes only (no derived node may carry a marker, so every jfred commit is provably a beacon, and any jfred commit counts as a beacon on the NEXT pass, resolving previously-unverified stretches as the branch extends). (2) A server-side per-file-per-segment diff loop + concatenation into one git-diff, reusing exportPatch's synthetic diff --git/---/+++ header-wrapper (jfred/webapp/layer1-diff-pane.ts (exportPatch), currently client-side, per-file, per-pane only) moved server-side and generalized across files. (3) A new route for apply-and-commit: git apply then git commit --date per segment, in commit order, author date = the mark's instant (always a real evidenced moment under the beacon-only rule), committer date = export wall clock, commit message carrying a footnote 'reconstructed by JFRED @ <real timestamp>' plus any per-file snap-variance note. Bytes are pinned at mark time, never re-read at commit time. (4) The jfred branch: created lazily on the first commit, forked from the ruler-base marker's commit (not an orphan root, not current HEAD), immutable base (delete the branch entirely to change it -- no amend, no reset, no force-push, append-only, so the app never rewrites history it did not just create), and hidden from the repo branch picker via a ONE-LINE filter in buildLayer1RefsView (jfred/src/viewer_api_layer1_refs.ts (buildLayer1RefsView), currently `git for-each-ref refs/heads` with no exclusion) so a reconstruction can never accidentally load against the synthetic branch. Also add the missing 'Branch picker' row to jfred/docs/ui-component-glossary.md, a documented gap the recon flagged.\n\nWebapp consumes, never re-derives: arming state + mark placement lives in layer1-ruler-click.ts (makeRulerTickClickable) (today single-click only -- expand row / scroll to bubble -- no drag gesture exists yet, this task adds one). A NEW dedicated render strip beside the ruler shows jfred-branch commits with its own layout, hit-testing, and scroll sync -- nothing renders ON the ruler today, this is a genuinely new surface, not an extension of an existing one. v1 ships commit-only: no multi-file patch export UI; the existing per-file patch download stays exactly where it is (exportPatch, layer1-diff-pane.ts (exportPatch)). The client never computes a segment's diff itself and never issues git apply/commit itself -- both go through the new server route.\n\nSpec item S24 is written; this task is blocked on the L9 mockup (#383) closing. Functionally depends on beacon nodes existing on the wire (at minimum L3, since v1 markers may only land on beacon nodes) before there is anything to mark.\n\nDepends on: #383 closed; at least L3 (beacon nodes) landed, since v1 markers may only be placed on beacon nodes.",
+    "description": "Recon: plans/340-recon/L9-ruler-range-export.md. This is the ONLY layer that writes to git -- every existing git call in jfred/src/ today is read-only (grep-verified: zero git commit / git apply / git branch / checkout -b anywhere in src). L9 is not a layer either (adds no node kind); it is a mode you arm.\n\nModel (settled, amends the older S16/S17 partition text): a growing prefix, not a partition. One marked range = one segment = one commit. The first commit's base is the commit chosen by a NEW ruler-base marker; each later commit's base is the current jfred-branch tip. You may stop at any time (no full-coverage requirement) but may NOT start in the middle -- chunks only extend the prefix, and a skipped stretch is absorbed into the NEXT commit with a message noting 'includes N unmarked changes', never omitted.\n\nEngine must build: (1) generalize resolveRangeStepIndexes (jfred/webapp/layer1-diff-wash.ts (resolveRangeStepIndexes), today hard-coded to exactly 2 instants) to n cuts, each snapping PER FILE at-or-before to that file's nearest VERIFIED state -- unverified refused, never pulls future content backward, and v1 restricts markers to beacon nodes only (no derived node may carry a marker, so every jfred commit is provably a beacon, and any jfred commit counts as a beacon on the NEXT pass, resolving previously-unverified stretches as the branch extends). (2) A server-side per-file-per-segment diff loop + concatenation into one git-diff, reusing exportPatch's synthetic diff --git/---/+++ header-wrapper (jfred/webapp/layer1-diff-pane.ts (exportPatch), currently client-side, per-file, per-pane only) moved server-side and generalized across files. (3) A new route for apply-and-commit: git apply then git commit --date per segment, in commit order, author date = the mark's instant (always a real evidenced moment under the beacon-only rule), committer date = export wall clock, commit message carrying a footnote 'reconstructed by JFRED @ <real timestamp>' plus any per-file snap-variance note. Bytes are pinned at mark time, never re-read at commit time. (4) The jfred branch: created lazily on the first commit, forked from the ruler-base marker's commit (not an orphan root, not current HEAD), immutable base (delete the branch entirely to change it -- no amend, no reset, no force-push, append-only, so the app never rewrites history it did not just create), and hidden from the repo branch picker via a ONE-LINE filter in buildLayer1RefsView (jfred/src/viewerApiLayer1Refs.ts (buildLayer1RefsView), currently `git for-each-ref refs/heads` with no exclusion) so a reconstruction can never accidentally load against the synthetic branch. Also add the missing 'Branch picker' row to jfred/docs/ui-component-glossary.md, a documented gap the recon flagged.\n\nWebapp consumes, never re-derives: arming state + mark placement lives in layer1RulerClick.ts (makeRulerTickClickable) (today single-click only -- expand row / scroll to bubble -- no drag gesture exists yet, this task adds one). A NEW dedicated render strip beside the ruler shows jfred-branch commits with its own layout, hit-testing, and scroll sync -- nothing renders ON the ruler today, this is a genuinely new surface, not an extension of an existing one. v1 ships commit-only: no multi-file patch export UI; the existing per-file patch download stays exactly where it is (exportPatch, layer1DiffPane.ts (exportPatch)). The client never computes a segment's diff itself and never issues git apply/commit itself -- both go through the new server route.\n\nSpec item S24 is written; this task is blocked on the L9 mockup (#383) closing. Functionally depends on beacon nodes existing on the wire (at minimum L3, since v1 markers may only land on beacon nodes) before there is anything to mark.\n\nDepends on: #383 closed; at least L3 (beacon nodes) landed, since v1 markers may only be placed on beacon nodes.",
     "modifiableFiles": [
       "jfred/webapp/layer1-diff-wash.ts",
-      "jfred/tests/layer1-diff-wash.test.ts",
-      "jfred/src/viewer_api_layer1_refs.ts",
-      "jfred/tests/viewer_api_layer1_refs.test.ts",
+      "jfred/tests/layer1DiffWash.test.ts",
+      "jfred/src/viewerApiLayer1Refs.ts",
+      "jfred/tests/viewerApiLayer1Refs.test.ts",
       "jfred/docs/ui-component-glossary.md",
       "jfred/webapp/layer1-ruler-click.ts",
-      "jfred/tests/layer1-ruler-click.test.ts",
-      "jfred/src/viewer_server_layer1_routes.ts",
+      "jfred/tests/layer1RulerClick.test.ts",
+      "jfred/src/viewerServerLayer1Routes.ts",
       "jfred/webapp/layer1-diff-pane.ts",
       "jfred/webapp/layer1-jfred-strip.ts",
-      "jfred/tests/layer1-jfred-strip.test.ts"
+      "jfred/tests/layer1JfredStrip.test.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -613,28 +613,28 @@
     ],
     "createsFiles": [
       "jfred/webapp/layer1-jfred-strip.ts",
-      "jfred/tests/layer1-jfred-strip.test.ts"
+      "jfred/tests/layer1JfredStrip.test.ts"
     ]
   },
   {
     "taskNumber": 362,
     "title": "Parse workflow-spawned subagent sessions (subagents/workflows/wf_*/)",
     "goal": [
-      "- listSourceFilesUnder / listTranscriptFiles in viewer_api_layer1_sources.ts discovers agent-*.jsonl transcripts under <session>/subagents/workflows/wf_*/, confirmable with a test fixture matching that shape",
+      "- listSourceFilesUnder / listTranscriptFiles in viewerApiLayer1Sources.ts discovers agent-*.jsonl transcripts under <session>/subagents/workflows/wf_*/, confirmable with a test fixture matching that shape",
       "- journal.jsonl is told apart from a real agent-*.jsonl transcript and is not parsed as one",
       "- loadTranscript.ts parses a real workflow agent-*.jsonl transcript (e.g. from the session path in the description) without throwing UnmodeledFieldError",
       "- A decision is made and implemented for whether/how agent-*.meta.json sidecars are represented"
     ],
     "notInScope": [
-      "- The Edit-without-toolUseResult engine gap (editEventFrom falling back when structuredPatch is missing) is owned by #375, which fixes the same underlying reconstruction_extract.ts bug for /btw fork subagents",
+      "- The Edit-without-toolUseResult engine gap (editEventFrom falling back when structuredPatch is missing) is owned by #375, which fixes the same underlying reconstructionExtract.ts bug for /btw fork subagents",
       "- Discovery of the sibling <sessionId>/subagents/agent-*.jsonl fork-subagent shape is owned by #375; this task covers only the workflows/wf_* shape"
     ],
-    "description": "Add support for parsing subagent sessions spawned from a workflow, as found here: /Users/matkatmusicllc/.claude/projects/-Users-matkatmusicllc-Desktop-claude-code-src-RevEng/7fa9beca-a3ff-42e1-a182-bc136134bbf3. New on-disk shape vs plain subagents: <session>/subagents/workflows/wf_<runId>/ containing agent-*.jsonl transcripts, agent-*.meta.json sidecars, and a journal.jsonl; the session folder also has tool-results/*.txt. The engine currently only models isSidechain vocabulary (jfred/src/structures/vocabulary.ts, jfred/src/parse/recordKeys.ts) and does not discover these nested workflow agent transcripts. Extend transcript discovery/loading (loadTranscript/listEventPaths path in jfred/src/reconstruction_multi_source.ts and friends) so workflow agent JSONLs are parsed, and decide how meta.json + journal.jsonl are represented.\n\nNOTE ON THE files LIST (added 2026-07-31, merged from a code re-check): treat it as a starting point, not a settled fence — two of the three originally-listed paths are probably the wrong sites. reconstruction_multi_source.ts only merges already-loaded record lists (dedupe, wall-clock interleave, per-session root resolution) and never walks a directory for files; and the listEventPaths cited above is in reconstruction_bound.ts and concerns FileEvent rename src/dst paths, not transcript discovery. The real recursive .jsonl walker is listSourceFilesUnder / listTranscriptFiles in jfred/src/viewer_api_layer1_sources.ts, which today matches any .jsonl at any depth and would need to tell journal.jsonl (same extension, different shape) apart from a real agent-*.jsonl transcript, and decide whether to pick up agent-*.meta.json sidecars; jfred/src/parse/loadTranscript.ts is the per-file parse entry point that would special-case them. vocabulary.ts and recordKeys.ts stay plausible only if the workflow agent transcripts or their sidecars introduce record shapes/fields not yet in RecordType / the allowed top-level keys. Confirm the real edit sites before treating this list as an ownership boundary.",
+    "description": "Add support for parsing subagent sessions spawned from a workflow, as found here: /Users/matkatmusicllc/.claude/projects/-Users-matkatmusicllc-Desktop-claude-code-src-RevEng/7fa9beca-a3ff-42e1-a182-bc136134bbf3. New on-disk shape vs plain subagents: <session>/subagents/workflows/wf_<runId>/ containing agent-*.jsonl transcripts, agent-*.meta.json sidecars, and a journal.jsonl; the session folder also has tool-results/*.txt. The engine currently only models isSidechain vocabulary (jfred/src/structures/vocabulary.ts, jfred/src/parse/recordKeys.ts) and does not discover these nested workflow agent transcripts. Extend transcript discovery/loading (loadTranscript/listEventPaths path in jfred/src/reconstructionMultiSource.ts and friends) so workflow agent JSONLs are parsed, and decide how meta.json + journal.jsonl are represented.\n\nNOTE ON THE files LIST (added 2026-07-31, merged from a code re-check): treat it as a starting point, not a settled fence — two of the three originally-listed paths are probably the wrong sites. reconstructionMultiSource.ts only merges already-loaded record lists (dedupe, wall-clock interleave, per-session root resolution) and never walks a directory for files; and the listEventPaths cited above is in reconstructionBound.ts and concerns FileEvent rename src/dst paths, not transcript discovery. The real recursive .jsonl walker is listSourceFilesUnder / listTranscriptFiles in jfred/src/viewerApiLayer1Sources.ts, which today matches any .jsonl at any depth and would need to tell journal.jsonl (same extension, different shape) apart from a real agent-*.jsonl transcript, and decide whether to pick up agent-*.meta.json sidecars; jfred/src/parse/loadTranscript.ts is the per-file parse entry point that would special-case them. vocabulary.ts and recordKeys.ts stay plausible only if the workflow agent transcripts or their sidecars introduce record shapes/fields not yet in RecordType / the allowed top-level keys. Confirm the real edit sites before treating this list as an ownership boundary.",
     "modifiableFiles": [
-      "jfred/src/reconstruction_multi_source.ts",
+      "jfred/src/reconstructionMultiSource.ts",
       "jfred/src/parse/recordKeys.ts",
       "jfred/src/structures/vocabulary.ts",
-      "jfred/src/viewer_api_layer1_sources.ts",
+      "jfred/src/viewerApiLayer1Sources.ts",
       "jfred/src/parse/loadTranscript.ts"
     ],
     "readOnlyFiles": [
@@ -665,9 +665,9 @@
       "- Resetting listsByKind source-folder lists — task 364 owns that.",
       "- Re-fetching and re-applying the new project's saved settings — task 366 owns that."
     ],
-    "description": "FEATURE (user's words): \"When any change is made to the project folder row, the interface should reset as though no project is loaded, and it is not until the progress bar finishes loading that the timeline or ruler should be rendered.\"\n\nRelevant existing machinery, grounded in code: the global load bar is jfred/webapp/layer1-progress.ts (#loadbar/#loadbar-fill/#loadbar-label, showLayer1Progress/hideLayer1Progress/paintLoadbar), fed by the NDJSON ?progress=1 stream read by readLayer1ViewStream and produced server-side by jfred/src/viewer_api_layer1_route.ts. The project-folder row is the \"Project folder\" <label> in jfred/webapp/layer1.html (#dir input + its .pick \"Open…\" button), part of the .sources div. The load sequence lives in loadLayer1View() (jfred/webapp/layer1-page.ts (loadLayer1View)): it already clears #stage and #filenav-tree synchronously and shows the progress bar (showLayer1Progress(\"starting\")) before awaiting readLayer1ViewStream(...), then calls renderLayer1View(view) (which draws the stage/timeline via renderLayer1Stage, ruler ticks via renderRulerTicks, and leader lines) only after that stream resolves — so the ORDERING this feature asks for (no timeline/ruler until the load completes) already mostly holds for a Load button click / URL-driven load.\n\nCross-reference: the sibling tasks on clearing the JSONLs pane (#sessions), clearing listsByKind, and re-loading saved settings on project change are narrower symptoms in this same area — do not absorb them into this task; this task is specifically about guaranteeing the RESET-to-empty-state + gate-render-behind-the-loadbar behavior for every kind of change to the project-folder row (typing in #dir, using its \"Open…\" picker, and any other trigger that changes which project is being viewed), including verifying the ruler (#ruler, cleared via renderRulerTicks's replaceChildren only happens inside the render path, not the reset path) and leader lines (#leaders) are also blanked synchronously at reset time the same way #stage/#filenav-tree already are, per the project rule that anything slow gets a progress bar and the empty state must never render mid-work.",
+    "description": "FEATURE (user's words): \"When any change is made to the project folder row, the interface should reset as though no project is loaded, and it is not until the progress bar finishes loading that the timeline or ruler should be rendered.\"\n\nRelevant existing machinery, grounded in code: the global load bar is jfred/webapp/layer1-progress.ts (#loadbar/#loadbar-fill/#loadbar-label, showLayer1Progress/hideLayer1Progress/paintLoadbar), fed by the NDJSON ?progress=1 stream read by readLayer1ViewStream and produced server-side by jfred/src/viewerApiLayer1Route.ts. The project-folder row is the \"Project folder\" <label> in jfred/webapp/layer1.html (#dir input + its .pick \"Open…\" button), part of the .sources div. The load sequence lives in loadLayer1View() (jfred/webapp/layer1Page.ts (loadLayer1View)): it already clears #stage and #filenav-tree synchronously and shows the progress bar (showLayer1Progress(\"starting\")) before awaiting readLayer1ViewStream(...), then calls renderLayer1View(view) (which draws the stage/timeline via renderLayer1Stage, ruler ticks via renderRulerTicks, and leader lines) only after that stream resolves — so the ORDERING this feature asks for (no timeline/ruler until the load completes) already mostly holds for a Load button click / URL-driven load.\n\nCross-reference: the sibling tasks on clearing the JSONLs pane (#sessions), clearing listsByKind, and re-loading saved settings on project change are narrower symptoms in this same area — do not absorb them into this task; this task is specifically about guaranteeing the RESET-to-empty-state + gate-render-behind-the-loadbar behavior for every kind of change to the project-folder row (typing in #dir, using its \"Open…\" picker, and any other trigger that changes which project is being viewed), including verifying the ruler (#ruler, cleared via renderRulerTicks's replaceChildren only happens inside the render path, not the reset path) and leader lines (#leaders) are also blanked synchronously at reset time the same way #stage/#filenav-tree already are, per the project rule that anything slow gets a progress bar and the empty state must never render mid-work.",
     "modifiableFiles": [
-      "jfred/webapp/layer1-page.ts",
+      "jfred/webapp/layer1Page.ts",
       "jfred/webapp/layer1-progress.ts",
       "jfred/webapp/layer1.html"
     ],
@@ -689,9 +689,9 @@
     "notInScope": [
       "- Nothing handed off; no sibling task shares this scope."
     ],
-    "description": "Clicking a bubble's file title selects that file in the File Nav and shows the most recent revision in the Detail view, Full-Content (not the diff mode). Canonical components (docs/ui-component-glossary.md): bubble title = .fname in jfred/webapp/layer1-widgets.ts; File Nav pane = jfred/webapp/layer1-filenav.ts (#filenav-tree); Detail View drawer = jfred/webapp/layer1-drawer.ts; Full-Content mode = .dfull-toggle handling in jfred/webapp/layer1-diff-view.ts.",
+    "description": "Clicking a bubble's file title selects that file in the File Nav and shows the most recent revision in the Detail view, Full-Content (not the diff mode). Canonical components (docs/ui-component-glossary.md): bubble title = .fname in jfred/webapp/layer1Widgets.ts; File Nav pane = jfred/webapp/layer1-filenav.ts (#filenav-tree); Detail View drawer = jfred/webapp/layer1-drawer.ts; Full-Content mode = .dfull-toggle handling in jfred/webapp/layer1-diff-view.ts.",
     "modifiableFiles": [
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-filenav.ts",
       "jfred/webapp/layer1-drawer.ts",
       "jfred/webapp/layer1-diff-view.ts"
@@ -715,9 +715,9 @@
       "- [<] [>] buttons next to the search field cycle the current match index, re-scrolling both Detail View and the timeline to the new current match on each click."
     ],
     "notInScope": [
-      "- Changes to the single-file Find box (layer1-find-file.ts) beyond reusing its scroll-to-bubble/match-cycling precedent — no sibling task owns further Find box work, but this task should not alter its existing single-file behavior."
+      "- Changes to the single-file Find box (layer1FindFile.ts) beyond reusing its scroll-to-bubble/match-cycling precedent — no sibling task owns further Find box work, but this task should not alter its existing single-file behavior."
     ],
-    "description": "When Detail View is showing multiple files (due to wash-based selection), give the Detail View header a search field. When text is entered, collapse all files in the detail view, filter the files shown in the detail view. If the match is in the file content and not the file title, expand that file's viewer component and scroll that matching string into view in the Detail View. Scroll the bubble for the file into view in the timeline. Add [<] [>] buttons that cycle through the matches next to the Detail View's search widget. Cycling through matches scrolls the current match index into view in both the Detail view and the timeline view. Timeline view should scroll so that the bubble's title is what becomes centered in the timeline, not the 'most recent revision' node in the bubble (which is usually the last node in the bubble's timeline rail). The goal is to see the file name that matched in the timeline. Components: drawer header .dhead = jfred/webapp/layer1-drawer.ts; multi-file sections (<details>.dfile) = jfred/webapp/layer1-diff-view.ts + layer1-drawer-multi.ts; content rendering = jfred/webapp/layer1-diff-pane.ts / diff-render.ts; scroll-to-bubble + match-cycling precedent = the Find box in jfred/webapp/layer1-find-file.ts (note its cycle state is MODULE scope).",
+    "description": "When Detail View is showing multiple files (due to wash-based selection), give the Detail View header a search field. When text is entered, collapse all files in the detail view, filter the files shown in the detail view. If the match is in the file content and not the file title, expand that file's viewer component and scroll that matching string into view in the Detail View. Scroll the bubble for the file into view in the timeline. Add [<] [>] buttons that cycle through the matches next to the Detail View's search widget. Cycling through matches scrolls the current match index into view in both the Detail view and the timeline view. Timeline view should scroll so that the bubble's title is what becomes centered in the timeline, not the 'most recent revision' node in the bubble (which is usually the last node in the bubble's timeline rail). The goal is to see the file name that matched in the timeline. Components: drawer header .dhead = jfred/webapp/layer1-drawer.ts; multi-file sections (<details>.dfile) = jfred/webapp/layer1-diff-view.ts + layer1DrawerMulti.ts; content rendering = jfred/webapp/layer1-diff-pane.ts / diffRender.ts; scroll-to-bubble + match-cycling precedent = the Find box in jfred/webapp/layer1-find-file.ts (note its cycle state is MODULE scope).",
     "modifiableFiles": [
       "jfred/webapp/layer1-drawer.ts",
       "jfred/webapp/layer1-drawer-multi.ts",
@@ -745,11 +745,11 @@
     "notInScope": [
       "- Nothing handed off; no sibling task shares this scope."
     ],
-    "description": "Bubbles that are taller than the existing viewport should always show their top at the top of the timeline viewable area, not aligned with their actual ruler row. Use a squiggly line to represent this visual break of the bubble's sides. Components: bubbles (.filebox) = jfred/webapp/layer1-widgets.ts; likely a scroll-driven sticky/pin behavior against the real scroll container main.timelines / #timelines (.stagewrap does not scroll) plus CSS in jfred/webapp/layer1-styles.css. MOCKUPS RECEIVED 2026-07-31, saved in plans/task-374-tall-bubbles/: current-behavior.png (bubble top drawn off-canvas above the viewport, aligned to its real ruler row), desired-behavior.png (any bubble top that would be out of bounds is drawn at the top of the viewable area; an invisible horizontal line marks where off-canvas bubbles are split, and a squiggly line on the bubble sides at that split shows the bubble keeps going up; title stays visible), real-webapp-example.png (.gitmodules bubble in the live webapp showing the problem).",
+    "description": "Bubbles that are taller than the existing viewport should always show their top at the top of the timeline viewable area, not aligned with their actual ruler row. Use a squiggly line to represent this visual break of the bubble's sides. Components: bubbles (.filebox) = jfred/webapp/layer1Widgets.ts; likely a scroll-driven sticky/pin behavior against the real scroll container main.timelines / #timelines (.stagewrap does not scroll) plus CSS in jfred/webapp/layer1-styles.css. MOCKUPS RECEIVED 2026-07-31, saved in plans/task-374-tall-bubbles/: current-behavior.png (bubble top drawn off-canvas above the viewport, aligned to its real ruler row), desired-behavior.png (any bubble top that would be out of bounds is drawn at the top of the viewable area; an invisible horizontal line marks where off-canvas bubbles are split, and a squiggly line on the bubble sides at that split shows the bubble keeps going up; title stays visible), real-webapp-example.png (.gitmodules bubble in the live webapp showing the problem).",
     "modifiableFiles": [
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-styles.css",
-      "jfred/webapp/layer1-page.ts",
+      "jfred/webapp/layer1Page.ts",
       "plans/task-374-tall-bubbles/"
     ],
     "readOnlyFiles": [
@@ -768,27 +768,27 @@
       "- The branch connector renders as a dimmed dashed line, and the split point shows a dashed elbow leaving the trunk sideways then turning into the lane",
       "- A code-rewind fixture dead-ends with no rejoin, and a conversation-only-rewind fixture rejoins via a mirrored elbow, with no rewind node in the DOM in either case",
       "- A bubble with more than two lanes widens instead of stacking or hiding a lane, and forked-lane nodes land on the trunk's existing ruler ticks with no second ruler",
-      "- jfred/scripts/visual/layer5-checks.ts exists and passes, checking the above against the real rendered page"
+      "- jfred/scripts/visual/layer5Checks.ts exists and passes, checking the above against the real rendered page"
     ],
     "notInScope": [
       "- Real reconstructBranches/findWorkingTreeOwner wiring and real click-through kept-vs-reverted comparison in the drawer are deferred to #357 (L5 engine build-out)",
       "- Cross-session branch stitching (grafting a forked subagent's branch onto the parent tree) is done in closed task #380 (engine only); this mockup does not consume it",
-      "- Real WireBranchOf/branches? wire plumbing from the engine and the real viewer_api_layer5_fixture_data.ts are deferred until after this mockup's sign-off, per S25; a mockup-only canned branch field on the wire (jfred/webapp/layer1-wire.ts, jfred/webapp/layer1-page.ts, jfred/src/viewer_api_layer1.ts) is allowed, as in task 343, and real engine branch plumbing stays out of scope",
+      "- Real WireBranchOf/branches? wire plumbing from the engine and the real viewer_api_layer5_fixture_data.ts are deferred until after this mockup's sign-off, per S25; a mockup-only canned branch field on the wire (jfred/webapp/layer1Wire.ts, jfred/webapp/layer1Page.ts, jfred/src/viewerApiLayer1.ts) is allowed, as in task 343, and real engine branch plumbing stays out of scope",
       "- Lane-aware tie-group extension is deferred until after sign-off",
       "- plans/layer5-branch-mockup/variant2/ and variant3/ (task #346) are superseded and not resurrected"
     ],
-    "description": "Spec item S25 (`specs/from-scratch-SPEC.md (§S25. Layer 5 — branches in bubbles (task #340 L5))`) is the source of truth; do not restate it here, read it. This is the mockup task S25's own Tasks line calls for: \"no dedicated L5 mockup task exists yet; it remains part of the shared #340 mockup task until split out, as S20's #343 was for L3\" — this task performs that split.\n\nSupersedes closed task #346's 2-3 static-HTML-variant approach: the user drew their own design 2026-07-31 and chose the FORKED-TRACK rendering over `plans/mvp-app-mockup.html`'s dim-in-place treatment (`plans/layer5-branch-mockup/variant{1,2,3}/` are the superseded variants; do not resurrect them). This task builds THAT chosen design as fixture-mode on the real `jfred/webapp/layer1.html` page, following S20's #343 shape: canned branch data drives the rendering so the look can be signed off. No `reconstructBranches` wiring, no real replay, and no cross-session stitching are required — S25 explicitly says a single fixture session can fake a second lane to exercise the visual without solving stitching for real (the stitching engine is closed task #380: `src/reconstruction_fork_graft.ts` grafts a forked subagent's branch onto the parent tree, but no wire field or fixture carries that result yet, and this mockup does not use it).\n\nMust show, per S25's Verify (visual mockup deliverable) list: an abandoned branch in its own lane beside an unmoved, solid trunk rail (the trunk never shifts to make room); the branch connector as a dimmed DASHED line, visually distinct in kind (not just colour) from the trunk; discarded nodes on the branch alpha-dimmed (opacity ~.38, `plans/mvp-app-mockup.html` layer-8 precedent) while trunk nodes above/below the fork stay full-strength; the split point as an explicit dashed elbow leaving the trunk sideways then turning down into the lane; a code-rewind fixture that dead-ends with no rejoin; a conversation-only-rewind fixture that rejoins via a MIRRORED elbow (the reverse of the split elbow); no rewind node anywhere in the DOM (there is no dedicated rewind node kind); a bubble with more than two lanes widens rather than stacking or hiding a lane; forked-lane nodes land on the shared ruler's existing ticks, no second ruler, no visual break marker at the rewind gap.\n\nWire/webapp adapters for the mockup only (real `WireBranchOf`/`branches?` wire plumbing per S25 is explicitly DEFERRED until after sign-off): canned per-node branch membership plumbed through the existing fixture-mode dispatch (`jfred/src/viewer_api_layer1_fixture.ts`, `jfred/src/viewer_api_layer1_fixture_view.ts`), a lane-rendering module in `jfred/webapp/layer1-widgets.ts` (bubbles widen to fit lanes, per the `computeGraphLaneRuns`/`checkNodeIsAbandonedBranchTip` precedent cited in S25, re-derived for a bubble's vertical ladder not copied verbatim), the dashed-elbow/mirrored-elbow/alpha-dim CSS in `jfred/webapp/layer1-styles.css`, and a drawer-side branch-aware node description in `jfred/webapp/layer1-drawer.ts` if the mockup wires node clicks at all. New visual-checks file `jfred/scripts/visual/layer5-checks.ts` (new, mirrors #343's `layer3-checks.ts` precedent) covering the Verify list above.\n\nDepends on #343 (L3 mockup, fixture-mode-on-the-real-page shape) landing first, since this task explicitly follows that shape rather than inventing a second fixture-mode idiom.",
+    "description": "Spec item S25 (`specs/from-scratch-SPEC.md (§S25. Layer 5 — branches in bubbles (task #340 L5))`) is the source of truth; do not restate it here, read it. This is the mockup task S25's own Tasks line calls for: \"no dedicated L5 mockup task exists yet; it remains part of the shared #340 mockup task until split out, as S20's #343 was for L3\" — this task performs that split.\n\nSupersedes closed task #346's 2-3 static-HTML-variant approach: the user drew their own design 2026-07-31 and chose the FORKED-TRACK rendering over `plans/mvp-app-mockup.html`'s dim-in-place treatment (`plans/layer5-branch-mockup/variant{1,2,3}/` are the superseded variants; do not resurrect them). This task builds THAT chosen design as fixture-mode on the real `jfred/webapp/layer1.html` page, following S20's #343 shape: canned branch data drives the rendering so the look can be signed off. No `reconstructBranches` wiring, no real replay, and no cross-session stitching are required — S25 explicitly says a single fixture session can fake a second lane to exercise the visual without solving stitching for real (the stitching engine is closed task #380: `src/reconstruction_fork_graft.ts` grafts a forked subagent's branch onto the parent tree, but no wire field or fixture carries that result yet, and this mockup does not use it).\n\nMust show, per S25's Verify (visual mockup deliverable) list: an abandoned branch in its own lane beside an unmoved, solid trunk rail (the trunk never shifts to make room); the branch connector as a dimmed DASHED line, visually distinct in kind (not just colour) from the trunk; discarded nodes on the branch alpha-dimmed (opacity ~.38, `plans/mvp-app-mockup.html` layer-8 precedent) while trunk nodes above/below the fork stay full-strength; the split point as an explicit dashed elbow leaving the trunk sideways then turning down into the lane; a code-rewind fixture that dead-ends with no rejoin; a conversation-only-rewind fixture that rejoins via a MIRRORED elbow (the reverse of the split elbow); no rewind node anywhere in the DOM (there is no dedicated rewind node kind); a bubble with more than two lanes widens rather than stacking or hiding a lane; forked-lane nodes land on the shared ruler's existing ticks, no second ruler, no visual break marker at the rewind gap.\n\nWire/webapp adapters for the mockup only (real `WireBranchOf`/`branches?` wire plumbing per S25 is explicitly DEFERRED until after sign-off): canned per-node branch membership plumbed through the existing fixture-mode dispatch (`jfred/src/viewerApiLayer1Fixture.ts`, `jfred/src/viewerApiLayer1FixtureView.ts`), a lane-rendering module in `jfred/webapp/layer1Widgets.ts` (bubbles widen to fit lanes, per the `computeGraphLaneRuns`/`checkNodeIsAbandonedBranchTip` precedent cited in S25, re-derived for a bubble's vertical ladder not copied verbatim), the dashed-elbow/mirrored-elbow/alpha-dim CSS in `jfred/webapp/layer1-styles.css`, and a drawer-side branch-aware node description in `jfred/webapp/layer1-drawer.ts` if the mockup wires node clicks at all. New visual-checks file `jfred/scripts/visual/layer5Checks.ts` (new, mirrors #343's `layer3Checks.ts` precedent) covering the Verify list above.\n\nDepends on #343 (L3 mockup, fixture-mode-on-the-real-page shape) landing first, since this task explicitly follows that shape rather than inventing a second fixture-mode idiom.",
     "modifiableFiles": [
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-drawer.ts",
       "jfred/webapp/layer1-styles.css",
-      "jfred/src/viewer_api_layer1_fixture_view.ts",
-      "jfred/src/viewer_api_layer1_fixture.ts",
-      "jfred/src/viewer_api_layer1_fixture_data.ts",
-      "jfred/webapp/layer1-wire.ts",
-      "jfred/webapp/layer1-page.ts",
-      "jfred/src/viewer_api_layer1.ts",
-      "jfred/scripts/visual/layer5-checks.ts"
+      "jfred/src/viewerApiLayer1FixtureView.ts",
+      "jfred/src/viewerApiLayer1Fixture.ts",
+      "jfred/src/viewerApiLayer1FixtureData.ts",
+      "jfred/webapp/layer1Wire.ts",
+      "jfred/webapp/layer1Page.ts",
+      "jfred/src/viewerApiLayer1.ts",
+      "jfred/scripts/visual/layer5Checks.ts"
     ],
     "readOnlyFiles": [
       "*"
@@ -798,7 +798,7 @@
     "tests": "",
     "difficulty": 6,
     "createsFiles": [
-      "jfred/scripts/visual/layer5-checks.ts"
+      "jfred/scripts/visual/layer5Checks.ts"
     ]
   },
   {
@@ -806,10 +806,10 @@
     "title": "L7 visual mockup: remaining node types, tool_use/tool_result bracket, [?] catch-all, session annotation track (spec S22)",
     "goal": [
       "- Every parsed record kind in the fixture produces some node on jfred/webapp/layer1.html in fixture mode",
-      "- The hide ignored nodes checkbox in the existing show row (webapp/layer1-show-row.ts, layer1-kind-filter.ts, from tasks 360/385) is checked at load, hides a canned ignorable-kind node, and unchecking reveals it",
+      "- The hide ignored nodes checkbox in the existing show row (webapp/layer1-show-row.ts, layer1KindFilter.ts, from tasks 360/385) is checked at load, hides a canned ignorable-kind node, and unchecking reveals it",
       "- A canned tool_use/tool_result pair renders as two separate nodes joined by a dashed bracket connector",
       "- A rewind fixture renders as dimmed nodes plus a dashed elbow with no separate rewind node in the DOM; an unknown-type fixture record renders as [?]; a stampless fixture record's screen position matches its previous stamped sibling's",
-      "- The new session-level annotation track renders on the shared ruler without duplicating content onto file bubbles, and jfred/scripts/visual/layer7-checks.ts passes asserting only viewport-scoped DOM nodes exist (not a literal full-row count)"
+      "- The new session-level annotation track renders on the shared ruler without duplicating content onto file bubbles, and jfred/scripts/visual/layer7Checks.ts passes asserting only viewport-scoped DOM nodes exist (not a literal full-row count)"
     ],
     "notInScope": [
       "- Real record-type classification, real presumption-promotion logic, and full virtualization for ~54k real rows are #359's engine build-out job, not this mockup",
@@ -817,21 +817,21 @@
       "- Write body, complete Read echo, and Edit's originalFile collapse into L3's extracted-edit scope (S20/#343), not re-modeled here",
       "- Branch/rewind lane rendering itself (the forked-track visual) is #379 (L5); this task only reuses the dimmed-nodes-plus-elbow rewind visual, it does not define it"
     ],
-    "description": "Spec item S22 (`specs/from-scratch-SPEC.md (§S22. Layer 7 — remaining node types (task #340 L7))`) is the source of truth; do not restate it here, read it. S22's own Tasks line: \"no dedicated L7 mockup slice exists yet — L7 remains part of the shared #340 mockup task until one is split out, as S20's #343 was for L3.\" This task is that split, applying the user's 2026-08-01 visual-first decision (a non-functional visual sign-off precedes the engine build-out, #359).\n\nVisual-only scope (no real record-type classification, no real presumption-promotion logic, no real windowing algorithm required to WORK — those are #359's engine job; this task only has to LOOK right on canned data): fixture-mode on the real `jfred/webapp/layer1.html` page, following #343's shape, demonstrating: every parsed record kind in the fixture producing SOME node (not necessarily every real `RecordType`, just enough kinds to prove the rendering contract); the `hide ignored nodes` checkbox in the existing show row (`jfred/webapp/layer1-show-row.ts`, `jfred/webapp/layer1-kind-filter.ts`, from tasks 360/385), checked at load, hiding a canned ignorable-kind node and revealing it when unchecked; a `tool_use`/`tool_result` PAIR rendering as two separate nodes joined by a dashed bracket connector (not the old app's single collapsed node); a rewind fixture rendering as dimmed nodes plus a dashed elbow with NO separate rewind node in the DOM (reuses the same visual S25/L5 defines — do not invent a second rewind idiom); an unknown-type `[?]` catch-all node (model it on `worktree-state` or `relocated`, both real record types already absent from the `RecordType` enum per S22); a stampless canned record positioned at its previous stamped sibling's timestamp, not averaged or offset; and the NEW session-level annotation track on the shared ruler (a stub/skeleton sufficient to sign off the LOOK of a windowed track — full virtualization for ~54k real rows is deferred to #359 — today's only session-level element is the non-lane 7px `renderSessionRanges` bar, `jfred/webapp/layer1-ranges.ts (renderSessionRanges)`, so this is new UI with no existing widget to extend).\n\nFiles: mirrors #343's fixture-mode file set (`jfred/src/viewer_api_layer1_fixture.ts`, `jfred/src/viewer_api_layer1_fixture_view.ts`, the canned records in `jfred/src/viewer_api_layer1_fixture_data.ts`, and the wire shape in `jfred/webapp/layer1-wire.ts`) plus the rendering surfaces this needs — `jfred/webapp/layer1-widgets.ts` (bracket connector, `[?]` node style, bubble/lane changes), `jfred/webapp/layer1-drawer.ts` (a describeNode branch for the new kinds), `jfred/webapp/layer1-styles.css`, `jfred/webapp/layer1-show-row.ts`/`jfred/webapp/layer1-kind-filter.ts` (the `hide ignored nodes` checkbox markup + wiring in the show row), `jfred/webapp/layer1.html`/`jfred/webapp/layer1-page.ts`, and a genuinely NEW module for the session annotation track (no existing sibling to extend) — `jfred/webapp/layer1-annotations.ts` (new). New visual-checks file `jfred/scripts/visual/layer7-checks.ts` (new, mirrors #343's `layer3-checks.ts`), run from `jfred/scripts/visual/mockup.ts` the way #343 wires `layer3-checks.ts`.\n\nDepends on #343 (L3 mockup, fixture-mode-on-the-real-page shape) landing first, since this task explicitly follows that established shape per S22's own Tasks line.",
+    "description": "Spec item S22 (`specs/from-scratch-SPEC.md (§S22. Layer 7 — remaining node types (task #340 L7))`) is the source of truth; do not restate it here, read it. S22's own Tasks line: \"no dedicated L7 mockup slice exists yet — L7 remains part of the shared #340 mockup task until one is split out, as S20's #343 was for L3.\" This task is that split, applying the user's 2026-08-01 visual-first decision (a non-functional visual sign-off precedes the engine build-out, #359).\n\nVisual-only scope (no real record-type classification, no real presumption-promotion logic, no real windowing algorithm required to WORK — those are #359's engine job; this task only has to LOOK right on canned data): fixture-mode on the real `jfred/webapp/layer1.html` page, following #343's shape, demonstrating: every parsed record kind in the fixture producing SOME node (not necessarily every real `RecordType`, just enough kinds to prove the rendering contract); the `hide ignored nodes` checkbox in the existing show row (`jfred/webapp/layer1-show-row.ts`, `jfred/webapp/layer1-kind-filter.ts`, from tasks 360/385), checked at load, hiding a canned ignorable-kind node and revealing it when unchecked; a `tool_use`/`tool_result` PAIR rendering as two separate nodes joined by a dashed bracket connector (not the old app's single collapsed node); a rewind fixture rendering as dimmed nodes plus a dashed elbow with NO separate rewind node in the DOM (reuses the same visual S25/L5 defines — do not invent a second rewind idiom); an unknown-type `[?]` catch-all node (model it on `worktree-state` or `relocated`, both real record types already absent from the `RecordType` enum per S22); a stampless canned record positioned at its previous stamped sibling's timestamp, not averaged or offset; and the NEW session-level annotation track on the shared ruler (a stub/skeleton sufficient to sign off the LOOK of a windowed track — full virtualization for ~54k real rows is deferred to #359 — today's only session-level element is the non-lane 7px `renderSessionRanges` bar, `jfred/webapp/layer1-ranges.ts (renderSessionRanges)`, so this is new UI with no existing widget to extend).\n\nFiles: mirrors #343's fixture-mode file set (`jfred/src/viewerApiLayer1Fixture.ts`, `jfred/src/viewerApiLayer1FixtureView.ts`, the canned records in `jfred/src/viewerApiLayer1FixtureData.ts`, and the wire shape in `jfred/webapp/layer1Wire.ts`) plus the rendering surfaces this needs — `jfred/webapp/layer1Widgets.ts` (bracket connector, `[?]` node style, bubble/lane changes), `jfred/webapp/layer1-drawer.ts` (a describeNode branch for the new kinds), `jfred/webapp/layer1-styles.css`, `jfred/webapp/layer1-show-row.ts`/`jfred/webapp/layer1-kind-filter.ts` (the `hide ignored nodes` checkbox markup + wiring in the show row), `jfred/webapp/layer1.html`/`jfred/webapp/layer1Page.ts`, and a genuinely NEW module for the session annotation track (no existing sibling to extend) — `jfred/webapp/layer1-annotations.ts` (new). New visual-checks file `jfred/scripts/visual/layer7Checks.ts` (new, mirrors #343's `layer3Checks.ts`), run from `jfred/scripts/visual/mockup.ts` the way #343 wires `layer3Checks.ts`.\n\nDepends on #343 (L3 mockup, fixture-mode-on-the-real-page shape) landing first, since this task explicitly follows that established shape per S22's own Tasks line.",
     "modifiableFiles": [
-      "jfred/src/viewer_api_layer1_fixture.ts",
-      "jfred/src/viewer_api_layer1_fixture_view.ts",
-      "jfred/src/viewer_api_layer1_fixture_data.ts",
-      "jfred/webapp/layer1-wire.ts",
-      "jfred/webapp/layer1-widgets.ts",
+      "jfred/src/viewerApiLayer1Fixture.ts",
+      "jfred/src/viewerApiLayer1FixtureView.ts",
+      "jfred/src/viewerApiLayer1FixtureData.ts",
+      "jfred/webapp/layer1Wire.ts",
+      "jfred/webapp/layer1Widgets.ts",
       "jfred/webapp/layer1-drawer.ts",
       "jfred/webapp/layer1-styles.css",
       "jfred/webapp/layer1.html",
-      "jfred/webapp/layer1-page.ts",
+      "jfred/webapp/layer1Page.ts",
       "jfred/webapp/layer1-show-row.ts",
       "jfred/webapp/layer1-kind-filter.ts",
       "jfred/webapp/layer1-annotations.ts",
-      "jfred/scripts/visual/layer7-checks.ts",
+      "jfred/scripts/visual/layer7Checks.ts",
       "jfred/scripts/visual/mockup.ts"
     ],
     "readOnlyFiles": [
@@ -843,7 +843,7 @@
     "difficulty": 7,
     "createsFiles": [
       "jfred/webapp/layer1-annotations.ts",
-      "jfred/scripts/visual/layer7-checks.ts"
+      "jfred/scripts/visual/layer7Checks.ts"
     ]
   },
   {
@@ -854,26 +854,26 @@
       "- Placing a cut-mark on a canned beacon-backed node succeeds; attempting one on a canned derived/.n-created node is visibly refused with a tooltip or inline message, not silently ignored",
       "- The mockup visually demonstrates the growing-prefix model: a second canned commit extends from the current jfred-branch tip rather than the original ruler-base marker",
       "- A new ruler-adjacent commit strip renders canned jfred-branch commit entries with independent scroll sync from the node lanes, including one commit message containing the literal phrase 'includes N unmarked changes' and one canned 'reconstructed by JFRED @ <timestamp>' footnote",
-      "- jfred/scripts/visual/layer9-checks.ts exists and passes, checking the above against the real rendered page"
+      "- jfred/scripts/visual/layer9Checks.ts exists and passes, checking the above against the real rendered page"
     ],
     "notInScope": [
       "- Any real git commit/git apply/git branch/checkout -b call is explicitly out of scope; this task must not add the first write call in src/ — that is #361's job",
       "- The generalized server-side per-file-per-segment diff loop, the apply-and-commit route, and the buildLayer1RefsView branch-picker exclusion filter are real engine work for #361, not this mockup",
-      "- The existing per-file patch download (exportPatch, layer1-diff-pane.ts) stays unchanged and is not touched here",
+      "- The existing per-file patch download (exportPatch, layer1DiffPane.ts) stays unchanged and is not touched here",
       "- ui-component-glossary.md's missing Branch picker row is a documentation gap for whoever adds the real exclusion filter (#361), not this task"
     ],
-    "description": "Spec item S24 (`specs/from-scratch-SPEC.md (§S24. Layer 9 — ruler range export to a jfred git branch (task #340 L9))`) is the source of truth; do not restate it here, read it. Unlike S25/S26, S24's own text does not yet name a mockup gate (it was written 2026-07-31, before the 2026-08-01 visual-first decision) — this task exists because the user's 2026-08-01 decision applies the same visual-before-functional rule to every remaining layer, L9 included, and because L9 is the one layer with real filesystem/git side effects, so signing off the LOOK before any write path exists is especially cheap insurance.\n\nVisual-only scope: no real `git commit`/`git apply`/`git branch` calls (S24 confirms zero such calls exist anywhere in `src/` today — this task must not be the one to add the first one). Fixture-mode on the real `jfred/webapp/layer1.html` page, following #343's shape, demonstrating: an arming affordance appearing on ruler ticks when the mode is armed; a cut-mark placed on a canned beacon-backed node succeeding, while a cut-mark attempted on a canned derived/`.n-created` node is visibly refused (a tooltip or inline message, not a silent no-op) — this is the v1 hard constraint that markers may only land on beacon nodes; the GROWING-PREFIX model shown visually (each new commit's marker extends from the current jfred-branch tip, not from the original ruler-base marker) rather than S16/S17's older full-partition model; a NEW ruler-adjacent commit strip (`the first render surface of its kind` per S24 — nothing renders on the ruler today) showing canned jfred-branch commit entries with independent scroll sync from the node lanes; a canned commit message containing the literal phrase `includes N unmarked changes` for a skipped-stretch example, and a canned `reconstructed by JFRED @ <timestamp>` footnote, so both literal-string contracts are visible in the mockup before the real git-write logic exists.\n\nFiles: mirrors #343's fixture-mode file set (`jfred/src/viewer_api_layer1_fixture.ts`, `jfred/src/viewer_api_layer1_fixture_view.ts`, the canned commits and nodes in `jfred/src/viewer_api_layer1_fixture_data.ts`, and the wire shape in `jfred/webapp/layer1-wire.ts`), plus `jfred/webapp/layer1-ruler-click.ts` (arming/mark-placement UI state — today single-click-only per `makeRulerTickClickable`, `layer1-ruler-click.ts (makeRulerTickClickable)`, no drag/arm gesture exists), `jfred/webapp/layer1-styles.css`, `jfred/webapp/layer1.html`/`jfred/webapp/layer1-page.ts`, and a genuinely NEW ruler-strip render module (no existing sibling — `jfred/webapp/layer1-jfred-strip.ts`, new). New visual-checks file `jfred/scripts/visual/layer9-checks.ts` (new, mirrors #343's `layer3-checks.ts`), run from `jfred/scripts/visual/mockup.ts` the way #343 wires `layer3-checks.ts`.\n\nDepends on #343 (L3 mockup, fixture-mode-on-the-real-page shape) landing first, for the same reason #379/#382 do. #361 (L9 engine build-out) is blocked on this task closing, per the general visual-first rule, IN ADDITION to its existing beacon-node dependency on #355.",
+    "description": "Spec item S24 (`specs/from-scratch-SPEC.md (§S24. Layer 9 — ruler range export to a jfred git branch (task #340 L9))`) is the source of truth; do not restate it here, read it. Unlike S25/S26, S24's own text does not yet name a mockup gate (it was written 2026-07-31, before the 2026-08-01 visual-first decision) — this task exists because the user's 2026-08-01 decision applies the same visual-before-functional rule to every remaining layer, L9 included, and because L9 is the one layer with real filesystem/git side effects, so signing off the LOOK before any write path exists is especially cheap insurance.\n\nVisual-only scope: no real `git commit`/`git apply`/`git branch` calls (S24 confirms zero such calls exist anywhere in `src/` today — this task must not be the one to add the first one). Fixture-mode on the real `jfred/webapp/layer1.html` page, following #343's shape, demonstrating: an arming affordance appearing on ruler ticks when the mode is armed; a cut-mark placed on a canned beacon-backed node succeeding, while a cut-mark attempted on a canned derived/`.n-created` node is visibly refused (a tooltip or inline message, not a silent no-op) — this is the v1 hard constraint that markers may only land on beacon nodes; the GROWING-PREFIX model shown visually (each new commit's marker extends from the current jfred-branch tip, not from the original ruler-base marker) rather than S16/S17's older full-partition model; a NEW ruler-adjacent commit strip (`the first render surface of its kind` per S24 — nothing renders on the ruler today) showing canned jfred-branch commit entries with independent scroll sync from the node lanes; a canned commit message containing the literal phrase `includes N unmarked changes` for a skipped-stretch example, and a canned `reconstructed by JFRED @ <timestamp>` footnote, so both literal-string contracts are visible in the mockup before the real git-write logic exists.\n\nFiles: mirrors #343's fixture-mode file set (`jfred/src/viewerApiLayer1Fixture.ts`, `jfred/src/viewerApiLayer1FixtureView.ts`, the canned commits and nodes in `jfred/src/viewerApiLayer1FixtureData.ts`, and the wire shape in `jfred/webapp/layer1Wire.ts`), plus `jfred/webapp/layer1-ruler-click.ts` (arming/mark-placement UI state — today single-click-only per `makeRulerTickClickable`, `layer1RulerClick.ts (makeRulerTickClickable)`, no drag/arm gesture exists), `jfred/webapp/layer1-styles.css`, `jfred/webapp/layer1.html`/`jfred/webapp/layer1Page.ts`, and a genuinely NEW ruler-strip render module (no existing sibling — `jfred/webapp/layer1-jfred-strip.ts`, new). New visual-checks file `jfred/scripts/visual/layer9Checks.ts` (new, mirrors #343's `layer3Checks.ts`), run from `jfred/scripts/visual/mockup.ts` the way #343 wires `layer3Checks.ts`.\n\nDepends on #343 (L3 mockup, fixture-mode-on-the-real-page shape) landing first, for the same reason #379/#382 do. #361 (L9 engine build-out) is blocked on this task closing, per the general visual-first rule, IN ADDITION to its existing beacon-node dependency on #355.",
     "modifiableFiles": [
-      "jfred/src/viewer_api_layer1_fixture.ts",
-      "jfred/src/viewer_api_layer1_fixture_view.ts",
-      "jfred/src/viewer_api_layer1_fixture_data.ts",
-      "jfred/webapp/layer1-wire.ts",
+      "jfred/src/viewerApiLayer1Fixture.ts",
+      "jfred/src/viewerApiLayer1FixtureView.ts",
+      "jfred/src/viewerApiLayer1FixtureData.ts",
+      "jfred/webapp/layer1Wire.ts",
       "jfred/webapp/layer1-ruler-click.ts",
       "jfred/webapp/layer1-styles.css",
       "jfred/webapp/layer1.html",
-      "jfred/webapp/layer1-page.ts",
+      "jfred/webapp/layer1Page.ts",
       "jfred/webapp/layer1-jfred-strip.ts",
-      "jfred/scripts/visual/layer9-checks.ts",
+      "jfred/scripts/visual/layer9Checks.ts",
       "jfred/scripts/visual/mockup.ts"
     ],
     "readOnlyFiles": [
@@ -885,38 +885,38 @@
     "difficulty": 6,
     "createsFiles": [
       "jfred/webapp/layer1-jfred-strip.ts",
-      "jfred/scripts/visual/layer9-checks.ts"
+      "jfred/scripts/visual/layer9Checks.ts"
     ]
   },
   {
     "taskNumber": 384,
     "version": "9b96faf885c587cfac7263d855ce967a7026f882",
     "title": "Restore old-inspector jump/revision links in the Layer 1 [{ }] JSON view",
-    "userDescription": "Restore the old inspector's jump/revision links in the Layer 1 [{ }] JSON view. Task 213 (blocker) ships the [{ }] button calling renderHighlightedJson (jfred/webapp/inspector-json.ts:168) with an EMPTY LinkMaps and [] filesTouched, so clickable jump-links on linkable string values and revision links are missing in Layer 1. Goal: build LinkMaps and the WireFileHistory[] filesTouched list for a layer1 snapshot node (the old webapp builds them in jfred/webapp/inspector-links.ts and jfred/webapp/views/file-history-model.ts from the document model, which the layer1 client never loads) and pass them to renderHighlightedJson so the Layer 1 JSON view has the same links the old inspector had. Also wire showLine and openRevision to Layer 1 equivalents. Files: jfred/webapp/layer1-drawer.ts, jfred/webapp/app-fetch.ts, jfred/src/viewer_api_layer1_snapshot.ts, jfred/webapp/inspector-links.ts, jfred/tests/layer1-drawer.test.ts. blockedBy 213.",
+    "userDescription": "Restore the old inspector's jump/revision links in the Layer 1 [{ }] JSON view. Task 213 (blocker) ships the [{ }] button calling renderHighlightedJson (jfred/webapp/inspectorJson.ts:168) with an EMPTY LinkMaps and [] filesTouched, so clickable jump-links on linkable string values and revision links are missing in Layer 1. Goal: build LinkMaps and the WireFileHistory[] filesTouched list for a layer1 snapshot node (the old webapp builds them in jfred/webapp/inspectorLinks.ts and jfred/webapp/views/fileHistoryModel.ts from the document model, which the layer1 client never loads) and pass them to renderHighlightedJson so the Layer 1 JSON view has the same links the old inspector had. Also wire showLine and openRevision to Layer 1 equivalents. Files: jfred/webapp/layer1-drawer.ts, jfred/webapp/appFetch.ts, jfred/src/viewerApiLayer1Snapshot.ts, jfred/webapp/inspectorLinks.ts, jfred/tests/layer1Drawer.test.ts. blockedBy 213.",
     "goal": [
       "- Linkable string values in the Layer 1 [{ }] JSON view are clickable jump-links, same as the old inspector.",
       "- Revision links in the Layer 1 [{ }] JSON view open the revision, same as the old inspector.",
       "- The visual styling of the new inspector matches the visual styling of the old inspector when judging the JSON being rendered.",
-      "- jfred/tests/layer1-drawer.test.ts covers the links and passes."
+      "- jfred/tests/layer1Drawer.test.ts covers the links and passes."
     ],
     "notInScope": [
       "- The [{ }] button itself, the raw-record fetch, and plain token highlighting belong to task 213, not this task."
     ],
     "problemSolvedByTask": "Layer 1 JSON view lost the old inspector's links",
-    "description": "Task 213's clarification (recorded on that task) has openNodeDrawer's new [{ }] button (jfred/webapp/layer1-drawer.ts, n-snap nodes only) call renderHighlightedJson (jfred/webapp/inspector-json.ts:168) with an empty LinkMaps and [] filesTouched — deliberately deferred there. renderHighlightedJson's two link sources: LinkMaps comes from inspector-links.ts's computeLinkMaps(rawLines), built from a transcript's raw JSONL text lines — app-fetch.ts already exposes fetchRawRecords(project, jsonl) (hits /api/raw, caches per session) which can feed it directly for the snapshot's owning session, no new server surface needed there. filesTouched (WireFileHistory[]) is different: the old webapp gets it from peekCachedDocument(project)'s whole-project unified WireDocument (fetched via app-fetch.ts's fetchDocument), which Layer 1 never loads — Layer 1's server side (jfred/src/viewer_api_layer1_snapshot.ts and friends) has no route exposing a per-file revision list yet, so this task adds that server data and a client fetch through app-fetch.ts. showLine and openRevision also need Layer 1-native wiring: the old inspector's showLine re-renders inspector.ts's own rawLines-indexed pane, and openRevision navigates to the old webapp's file-history drawer route (routeToFileHistory in app-routes.ts) which Layer 1 has no equivalent of, so these two callbacks must be re-pointed at Layer 1's own node/drawer navigation in layer1-drawer.ts rather than reused verbatim.",
+    "description": "Task 213's clarification (recorded on that task) has openNodeDrawer's new [{ }] button (jfred/webapp/layer1-drawer.ts, n-snap nodes only) call renderHighlightedJson (jfred/webapp/inspectorJson.ts:168) with an empty LinkMaps and [] filesTouched — deliberately deferred there. renderHighlightedJson's two link sources: LinkMaps comes from inspectorLinks.ts's computeLinkMaps(rawLines), built from a transcript's raw JSONL text lines — appFetch.ts already exposes fetchRawRecords(project, jsonl) (hits /api/raw, caches per session) which can feed it directly for the snapshot's owning session, no new server surface needed there. filesTouched (WireFileHistory[]) is different: the old webapp gets it from peekCachedDocument(project)'s whole-project unified WireDocument (fetched via appFetch.ts's fetchDocument), which Layer 1 never loads — Layer 1's server side (jfred/src/viewerApiLayer1Snapshot.ts and friends) has no route exposing a per-file revision list yet, so this task adds that server data and a client fetch through appFetch.ts. showLine and openRevision also need Layer 1-native wiring: the old inspector's showLine re-renders inspector.ts's own rawLines-indexed pane, and openRevision navigates to the old webapp's file-history drawer route (routeToFileHistory in appRoutes.ts) which Layer 1 has no equivalent of, so these two callbacks must be re-pointed at Layer 1's own node/drawer navigation in layer1Drawer.ts rather than reused verbatim.",
     "modifiableFiles": [
       "jfred/webapp/layer1-drawer.ts",
-      "jfred/webapp/app-fetch.ts",
-      "jfred/src/viewer_api_layer1_snapshot.ts",
-      "jfred/webapp/inspector-links.ts",
-      "jfred/tests/layer1-drawer.test.ts"
+      "jfred/webapp/appFetch.ts",
+      "jfred/src/viewerApiLayer1Snapshot.ts",
+      "jfred/webapp/inspectorLinks.ts",
+      "jfred/tests/layer1Drawer.test.ts"
     ],
     "readOnlyFiles": [
       "*"
     ],
     "schemaVersion": "1.0.1",
     "hasTests": true,
-    "tests": "DOM test in jfred/tests/layer1-drawer.test.ts: click a snapshot node, click [{ }], assert a linkable string value renders as a clickable jump-link and a revision link opens the revision view.",
+    "tests": "DOM test in jfred/tests/layer1Drawer.test.ts: click a snapshot node, click [{ }], assert a linkable string value renders as a clickable jump-link and a revision link opens the revision view.",
     "difficulty": 8
   }
 ]

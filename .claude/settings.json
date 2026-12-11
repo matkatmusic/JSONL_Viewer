@@ -1,3 +1,10 @@
 {
-    "env":{"CLAUDE_CODE_TASK_LIST_ID":"RevEng"}
+  "env": {
+    "CLAUDE_CODE_TASK_LIST_ID": "RevEng"
+  },
+  "permissions": {
+    "allow": [
+      "SendMessage"
+    ]
+  }
 }
